@@ -35,18 +35,14 @@ Route::post('/register', [AuthController::class, 'register'])->name('register.po
 // LOGOUT
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-Route::get('/', fn() => view('welcome'));
-
+// Halaman utama: langsung ke beranda GoMaggot
+Route::get('/', [HomeController::class, 'index']);
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 
 Route::view('/about', 'about')->name('about');
 Route::view('/contact', 'contact')->name('contact');
 Route::view('/help', 'help')->name('help');
 Route::view('/portfolio', 'portofolio')->name('portfolio');
-
-Route::get('/', function () {
-    return view('welcome');
-});
 
 
 // PRODUK
