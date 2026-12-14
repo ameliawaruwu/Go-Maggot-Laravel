@@ -235,8 +235,7 @@ public function submitCheckout(Request $request)
         DB::beginTransaction();
 
         // ✅ GENERATE ID PESANAN - HANYA 3 ANGKA
-        $randomNumber = str_pad(rand(1, 999), 3, '0', STR_PAD_LEFT);
-        $id_pesanan = 'PSN-' . $randomNumber;
+        $id_pesanan = \App\Support\UniqueId::make('pesanan', 'id_pesanan', 'PSN-');
         \Log::info("📦 Creating order: $id_pesanan");
 
         // Simpan Pesanan
@@ -271,9 +270,8 @@ public function submitCheckout(Request $request)
 
         // Simpan Pembayaran
         // ✅ GENERATE ID PEMBAYARAN - HANYA 3 ANGKA
-        $paymentNumber = str_pad(rand(1, 999), 3, '0', STR_PAD_LEFT);
         $pembayaran = Pembayaran::create([
-            'id_pembayaran' => 'PAY-' . $paymentNumber,
+            'id_pembayaran' => \App\Support\UniqueId::make('pembayaran', 'id_pembayaran', 'PAY-'),
             'id_pesanan' => $id_pesanan,
             'id_pengguna' => $user->id_pengguna,
             'tanggal_bayar' => now(),
@@ -402,8 +400,8 @@ public function uploadBukti(Request $request)
             }
 
             // ✅ GENERATE FILENAME - HANYA 3 ANGKA
-            $randomNumber = str_pad(rand(1, 999), 3, '0', STR_PAD_LEFT);
-            $fileName = 'BUKTI-' . $randomNumber . '.' . $extension;
+            // Nama file acak & unik agar tidak menimpa bukti bayar pengguna lain
+            $fileName = 'BUKTI-' . time() . '-' . bin2hex(random_bytes(8)) . '.' . $extension;
             
             // ✅ PASTIKAN FOLDER EXISTS
             $uploadPath = public_path('uploads/bukti_bayar');

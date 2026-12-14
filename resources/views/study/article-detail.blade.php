@@ -22,7 +22,7 @@
         </div>
 
         <div class="article-content">
-            {!! $article->konten !!}
+            {!! safe_html($article->konten) !!}
         </div>
 
         <div class="artikel-kaki">

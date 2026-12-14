@@ -13,7 +13,8 @@ return [
     // ✅ GANTI INI - Hanya pakai web
     'guard' => ['web'],
 
-    'expiration' => null,
+    // Token API kedaluwarsa (menit). Default 7 hari; ubah lewat SANCTUM_EXPIRATION.
+    'expiration' => (int) env('SANCTUM_EXPIRATION', 60 * 24 * 7),
 
     'token_prefix' => env('SANCTUM_TOKEN_PREFIX', ''),
 

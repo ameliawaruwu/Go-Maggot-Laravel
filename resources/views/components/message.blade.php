@@ -5,6 +5,6 @@
 
 @if ($message)
     <div class="{{ $class }}" @if ($id) id="{{ $id }}" @endif>
-        {!! $message !!}
+        {{ $message }}
     </div>
 @endif

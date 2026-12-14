@@ -29,8 +29,7 @@ class AuthController extends Controller
         }
 
         // Generate ID Pengguna Otomatis 
-        $randomId = rand(100, 999);
-        $idPengguna = 'PG' . str_pad($randomId, 3, '0', STR_PAD_LEFT);
+        $idPengguna = \App\Support\UniqueId::make('pengguna', 'id_pengguna', 'PG');
 
         // Simpan ke Database
         $pengguna = Pengguna::create([ 
