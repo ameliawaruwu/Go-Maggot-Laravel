@@ -63,9 +63,9 @@
 
             <div class="product-rating">
                 <div class="stars" style="color: gold;">
-                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
+                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i>
+                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i>
+                    <i class="ri-star-fill"></i>
                 </div>
                 <span>(5.0) | 1.2k Penilaian | 5k+ Terjual</span>
             </div>
@@ -109,9 +109,9 @@
 
     <div class="rating">
         <div class="stars" style="color: gold;">
-            <i class="fas fa-star"></i><i class="fas fa-star"></i>
-            <i class="fas fa-star"></i><i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
+            <i class="ri-star-fill"></i><i class="ri-star-fill"></i>
+            <i class="ri-star-fill"></i><i class="ri-star-fill"></i>
+            <i class="ri-star-fill"></i>
         </div>
         <div class="score" style="margin-top: 5px;">5.0 dari 5</div>
     </div>

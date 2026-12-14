@@ -844,3 +844,108 @@ body.showCart .cartTab { inset: 0 0 0 auto !important; }
 @media (max-width: 768px) {
   .nav-btn .nav-avatar { display: none !important; }
 }
+
+/* =====================================================================
+   DETAIL PRODUK
+   ===================================================================== */
+/* Kartu Spesifikasi & Penilaian: radius kecil, lebar terbatas (semua layar) */
+.bagiandesk, .bagianakhir {
+  width: auto !important;
+  max-width: 1100px;
+  margin: 24px auto 0 !important;
+  padding: 20px 24px !important;
+  border-radius: 12px !important;
+  border: 1px solid #e6ebe4 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .04);
+}
+.bagianakhir { margin-bottom: 40px !important; }
+.bagiandesk h2, .bagianakhir h2 { font-size: 1.3rem !important; margin: 0 0 6px !important; }
+.bagiandesk h2 + br, .bagianakhir h2 + br { display: none; }
+
+.bagiandesk .spec-item {
+  display: grid !important;
+  grid-template-columns: 140px 1fr;
+  gap: 12px;
+  padding: 10px 0 !important;
+  margin: 0 !important;
+  border-bottom: 1px solid #eef1ec;
+  font-size: .95rem;
+}
+.bagiandesk .spec-item:last-child { border-bottom: 0; }
+.bagiandesk .spec-label { color: #5f6f63; font-weight: 600; }
+.bagiandesk .spec-value { color: #1d2a20; word-break: break-word; }
+
+.bagianakhir .review {
+  padding: 12px 0 !important;
+  margin: 0 !important;
+  border-bottom: 1px solid #eef1ec;
+}
+.bagianakhir .review .text { margin-left: 50px !important; color: #333; }
+.bagianakhir .tombol button { border-radius: 10px !important; }
+
+/* Tablet & mobile */
+@media (max-width: 768px) {
+  section > .container:has(> .left):has(> .right) {
+    flex-direction: column !important;
+    gap: 16px !important;
+    padding: 16px !important;
+  }
+  .left, .right { width: 100% !important; flex: none !important; padding: 0 !important; }
+
+  .left .main_image {
+    background: #fff;
+    border: 1px solid #eef1ec;
+    border-radius: 12px;
+    padding: 10px;
+  }
+  .left .main_image img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 280px;
+    object-fit: contain;
+    margin: 0 !important;
+  }
+  .product-thumbnails {
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    overflow-x: auto;
+    gap: 8px !important;
+    margin-top: 10px !important;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .product-thumbnails::-webkit-scrollbar { display: none; }
+  .product-thumbnails img {
+    flex: 0 0 64px;
+    width: 64px !important; height: 64px !important;
+    object-fit: contain !important;
+    background: #fff;
+    border: 1px solid #e3e8e1 !important;
+    border-radius: 10px;
+    padding: 4px;
+  }
+
+  .right h3 { font-size: 1.35rem !important; margin: 0 0 6px !important; }
+  .right .product-rating { font-size: .85rem; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .right h1 { font-size: 1.4rem !important; margin: 12px 0 8px !important; color: rgb(0, 128, 0); }
+  .right p { font-size: .95rem; line-height: 1.6; }
+  .right .tombol button { width: 100%; border-radius: 10px !important; padding: 12px !important; }
+
+  .bagiandesk, .bagianakhir {
+    margin: 16px 16px 0 !important;
+    padding: 16px !important;
+    border-radius: 10px !important;
+  }
+  .bagianakhir { margin-bottom: 28px !important; }
+  .bagiandesk h2, .bagianakhir h2 { font-size: 1.1rem !important; }
+  .bagiandesk .spec-item { grid-template-columns: 105px 1fr; gap: 8px; font-size: .88rem; padding: 8px 0 !important; }
+  .bagianakhir .review .text { margin-left: 50px !important; font-size: .9rem; }
+  .bagianakhir .tombol button { width: 100%; }
+}
+
+/* Logo: hapus padding-left 110% warisan detailProduk.css agar rata kiri */
+@media (max-width: 1100px) {
+  .navbar .logo a span { padding: 0 !important; }
+  .navbar .logo { text-align: left !important; }
+}
+.stars .ri-star-fill { color: #f5b301; font-size: 1rem; }
