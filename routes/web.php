@@ -109,11 +109,11 @@ Route::post('/checkout/process', [CheckoutController::class, 'process'])
     ->name('checkout.process');
 
     // PAYMENT
-    Route::get('/payment-form', [PaymentController::class, 'showPaymentForm'])->name('payment.form');
-    Route::post('/payment-form', [PaymentController::class, 'processPayment'])->name('payment.process');
+    Route::get('/payment-form', [PaymentController::class, 'showPaymentForm'])->middleware('auth')->name('payment.form');
+    Route::post('/payment-form', [PaymentController::class, 'processPayment'])->middleware('auth')->name('payment.process');
 
     // ORDER STATUS
-    Route::get('/status-pesanan/{order_id}', [OrderController::class, 'showStatus'])->name('orders.status');
+    Route::get('/status-pesanan/{order_id}', [OrderController::class, 'showStatus'])->middleware('auth')->name('orders.status');
 });
 
     // STUDY, ARTICLE, QNA, GALERI
