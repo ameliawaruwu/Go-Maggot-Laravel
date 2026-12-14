@@ -45,7 +45,7 @@
                 
                 <div class="form-group mb-4">
                     <label for="password" style="font-weight: bold;">Password (Opsional)</label>
-                    <input type="password" id="password" name="password" class="form-control" value="{{ old('password', $pengguna->password) }}" minlength="6" 
+                    <input type="password" id="password" name="password" class="form-control" value="" autocomplete="new-password" minlength="6" 
                            style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
                     <small class="text-muted">Biarkan kosong jika tidak ingin mengubah password.</small>
                 </div>
@@ -71,7 +71,7 @@
                 <div class="form-group mb-4">
                     <label style="font-weight: bold;">Foto Profil Saat Ini</label><br>
                     @if($pengguna->foto_profil)
-                        <img src="{{ asset('photo/' . $pengguna->foto_profil) }}" alt="Foto Profil" 
+                        <img src="{{ cdn_url('photo/' . $pengguna->foto_profil) }}" alt="Foto Profil" 
                              style="width: 100px; height: 100px; object-fit: cover; margin-bottom: 10px;">
                     @else
                         <p style="color: gray;">Belum ada foto.</p>

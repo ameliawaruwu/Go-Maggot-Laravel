@@ -181,7 +181,7 @@
 
 	/* HEADER SECTION */
 	.header-wrapper{
-		background: url(../../images/bg.png);
+		background: url('https://api-cdn.kroombox.com/api/bridge/view/f25611c3613d7387');
 		background-repeat: no-repeat;
 		min-height: 100vh;
 		width: 100%;
@@ -295,7 +295,7 @@
 	.about{
 	   justify-content: center;
 	   gap: 90px;
-	   background-image:  url(../../images/bg\ img.png);
+	   background-image:  url('https://api-cdn.kroombox.com/api/bridge/view/d4e2ded5f2c368b7');
 	}
 	.about-content span{
 		color: rgb(121,185,0);
@@ -556,7 +556,7 @@
 	
 	/* PORTOFOLIOS */
 	.portofolio-wrapper{
-		background: url(../../images/galerii.png);
+		background: url('https://api-cdn.kroombox.com/api/bridge/view/93c1a463d08f832d');
 		width: 100%;
 		height: 600px;
 		display: flex;

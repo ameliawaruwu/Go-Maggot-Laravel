@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use App\Models\Pesanan;
 use Illuminate\Http\Request;
 use App\Models\Pembayaran;
+use App\Models\Produk;
 use Illuminate\Support\Facades\Validator;
 
 class PesananApiController extends Controller
@@ -26,6 +27,12 @@ class PesananApiController extends Controller
     public function show($id_pesanan)
     {
         $pesanan = Pesanan::with(['pengguna', 'status', 'detailPesanan', 'pembayaran'])->find($id_pesanan);
+
+        // Keamanan: pelanggan hanya boleh melihat pesanan miliknya sendiri
+        $user = request()->user();
+        if ($pesanan && $user && $user->role !== 'admin' && $pesanan->id_pengguna !== $user->id_pengguna) {
+            $pesanan = null;
+        }
 
         if (!$pesanan) {
             return response()->json(['message' => 'Pesanan tidak ditemukan'], 404);
@@ -164,9 +171,7 @@ public function submitCheckout(Request $request)
     \Log::info('╔════════════════════════════════════════╗');
     \Log::info('║       CHECKOUT REQUEST RECEIVED        ║');
     \Log::info('╠════════════════════════════════════════╣');
-    \Log::info('Headers:', $request->headers->all());
-    \Log::info('Body:', $request->all());
-    \Log::info('Bearer Token:', [$request->bearerToken()]);
+    // Keamanan: jangan log header, body, atau bearer token (berisi kredensial & data pribadi)
     
     try {
         // ==================== CEK AUTH ====================
@@ -210,6 +215,22 @@ public function submitCheckout(Request $request)
 
         \Log::info('✅ Validation passed');
 
+        // ==================== HITUNG HARGA DARI DATABASE ====================
+        // Keamanan: harga & total dari client diabaikan, dihitung ulang dari tabel produk
+        $items = [];
+        $totalHarga = 0;
+        foreach ($request->items as $item) {
+            $produk = Produk::find($item['id_produk']);
+            if (!$produk) {
+                return response()->json(['status' => 'error', 'message' => 'Produk tidak ditemukan'], 422);
+            }
+            $item['harga'] = (float) $produk->harga;
+            $item['jumlah'] = (int) $item['jumlah'];
+            $totalHarga += $item['harga'] * $item['jumlah'];
+            $items[] = $item;
+        }
+        $request->merge(['total_harga' => $totalHarga]);
+
         // ==================== PROSES PESANAN ====================
         DB::beginTransaction();
 
@@ -234,7 +255,7 @@ public function submitCheckout(Request $request)
         \Log::info('✅ Pesanan created');
 
         // Simpan Detail Pesanan
-        foreach ($request->items as $index => $item) {
+        foreach ($items as $index => $item) {
             // ✅ GENERATE ID DETAIL - HANYA 3 ANGKA
             $detailNumber = str_pad($index + 1, 3, '0', STR_PAD_LEFT);
             DetailPesanan::create([
@@ -334,7 +355,7 @@ public function uploadBukti(Request $request)
         // ✅ VALIDASI TANPA CEK SIZE DULU (untuk hindari stat error)
         $validator = Validator::make($request->all(), [
             'id_pesanan' => 'required|string|exists:pembayaran,id_pesanan',
-            'bukti_bayar' => 'required|file', // Validasi minimal dulu
+            'bukti_bayar' => 'required|file', // ekstensi dicek manual di bawah (whitelist)
         ]);
 
         if ($validator->fails()) {
@@ -347,7 +368,10 @@ public function uploadBukti(Request $request)
         }
 
         // ✅ CEK PEMBAYARAN
-        $pembayaran = Pembayaran::where('id_pesanan', $request->id_pesanan)->first();
+        // Keamanan: hanya pemilik pesanan yang boleh mengunggah bukti bayar
+        $pembayaran = Pembayaran::where('id_pesanan', $request->id_pesanan)
+            ->whereHas('pesanan', fn ($q) => $q->where('id_pengguna', $user->id_pengguna))
+            ->first();
         
         if (!$pembayaran) {
             return response()->json([
@@ -389,7 +413,7 @@ public function uploadBukti(Request $request)
 
             // ✅ MOVE FILE - INI YANG PENTING
             try {
-                $file->move($uploadPath, $fileName);
+                \App\Support\Cdn::put($file, 'uploads/bukti_bayar', $fileName, true);
                 \Log::info('✅ File moved successfully:', ['name' => $fileName]);
             } catch (\Exception $e) {
                 \Log::error('❌ Failed to move file:', ['error' => $e->getMessage()]);
@@ -400,7 +424,8 @@ public function uploadBukti(Request $request)
             }
 
             // ✅ HAPUS FILE LAMA
-            if ($pembayaran->bukti_bayar) {
+            if ($pembayaran->bukti_bayar && $pembayaran->bukti_bayar !== $fileName) {
+                \App\Support\Cdn::delete('uploads/bukti_bayar/' . $pembayaran->bukti_bayar);
                 $oldFile = $uploadPath . '/' . $pembayaran->bukti_bayar;
                 if (file_exists($oldFile)) {
                     @unlink($oldFile);

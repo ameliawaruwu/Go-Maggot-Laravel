@@ -55,7 +55,7 @@
                     <div class="mb-2">
                         <p class="mb-1" style="font-weight: bold;">Gambar Saat Ini:</p>
                        <!-- Menampilkan gambar saat ini -->
-                        <img src="{{ asset('photo/' . $article->gambar) }}" alt="Gambar {{ $article->judul }}" style="max-width: 200px; height: auto; border: 1px solid #ccc; padding: 5px; border-radius: 5px;">
+                        <img src="{{ cdn_url('photo/' . $article->gambar) }}" alt="Gambar {{ $article->judul }}" style="max-width: 200px; height: auto; border: 1px solid #ccc; padding: 5px; border-radius: 5px;">
                     </div>
                 @else
                     <p class="mb-1" style="color: #666;">Belum ada gambar.</p>

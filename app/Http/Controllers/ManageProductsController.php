@@ -57,8 +57,8 @@ class ManageProductsController extends Controller
         $namaFile = null;
         if ($request->hasFile('gambar')) {
             $file = $request->file('gambar');
-            $namaFile = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('photo'), $namaFile);
+            $namaFile = time() . '_' . $file->hashName();
+            \App\Support\Cdn::put($file, 'photo', $namaFile);
         }
 
         $validated['gambar'] = $namaFile;
@@ -100,14 +100,15 @@ class ManageProductsController extends Controller
             // Hapus gambar lama jika ada
             if ($produk->gambar) {
                 $oldPath = public_path('photo/' . $produk->gambar);
+                \App\Support\Cdn::delete('photo/' . $produk->gambar);
                 if (File::exists($oldPath)) {
                     File::delete($oldPath);
                 }
             }
 
             $file = $request->file('gambar');
-            $namaFile = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('photo'), $namaFile);
+            $namaFile = time() . '_' . $file->hashName();
+            \App\Support\Cdn::put($file, 'photo', $namaFile);
         }
 
         $validated['gambar'] = $namaFile;
@@ -122,6 +123,7 @@ class ManageProductsController extends Controller
         $produk = Produk::findOrFail($id_produk);
         if ($produk->gambar){
             $path = public_path('photo/' . $produk->gambar);
+            \App\Support\Cdn::delete('photo/' . $produk->gambar);
             if (File::exists($path)) {
                 File::delete($path);
             }

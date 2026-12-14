@@ -20,7 +20,7 @@
         <div class="left" style="flex: 1; text-align: center;">
             <div class="main_image">
                 <img id="main-product-image" 
-                     src="{{ asset('photo/' . ($data->gambar ?? 'placeholder.jpg')) }}"
+                     src="{{ cdn_url('photo/' . ($data->gambar ?? 'placeholder.jpg')) }}"
                      class="slide"
                      width="360" height="300"
                      alt="{{ $data->nama_produk }}"
@@ -30,28 +30,28 @@
             {{-- Thumbnail (option flex) --}}
             <div class="option flex product-thumbnails mt-2" style="display: flex; justify-content: center; gap: 10px;">
             
-                <img src="{{ asset('photo/' . ($data->gambar ?? 'placeholder.jpg')) }}" 
-                     onclick="changeMainImage('{{ asset('photo/' . ($data->gambar ?? 'placeholder.jpg')) }}')"
+                <img src="{{ cdn_url('photo/' . ($data->gambar ?? 'placeholder.jpg')) }}" 
+                     onclick="changeMainImage('{{ cdn_url('photo/' . ($data->gambar ?? 'placeholder.jpg')) }}')"
                      alt="Thumbnail 1" 
                      style="width: 70px; height: 70px; object-fit: cover; border: 1px solid #ccc; cursor: pointer;">
 
-                <img src="{{ asset('images/maggot removebg.png') }}" 
-                     onclick="changeMainImage('{{ asset('images/maggot removebg.png') }}')"
+                <img src="{{ cdn_url('images/maggot removebg.png') }}" 
+                     onclick="changeMainImage('{{ cdn_url('images/maggot removebg.png') }}')"
                      alt="Thumbnail 2" 
                      style="width: 70px; height: 70px; object-fit: cover; border: 1px solid #ccc; cursor: pointer;">
                 
-                <img src="{{ asset('images/kompos remove bg.png') }}" 
-                     onclick="changeMainImage('{{ asset('images/kompos remove bg.png') }}')"
+                <img src="{{ cdn_url('images/kompos remove bg.png') }}" 
+                     onclick="changeMainImage('{{ cdn_url('images/kompos remove bg.png') }}')"
                      alt="Thumbnail 3" 
                      style="width: 70px; height: 70px; object-fit: cover; border: 1px solid #ccc; cursor: pointer;">
                  
-                <img src="{{ asset('images/Bundling Maggot.png') }}" 
-                     onclick="changeMainImage('{{ asset('images/Bundling Maggot.png') }}')"
+                <img src="{{ cdn_url('images/Bundling Maggot.png') }}" 
+                     onclick="changeMainImage('{{ cdn_url('images/Bundling Maggot.png') }}')"
                      alt="Thumbnail 4" 
                      style="width: 70px; height: 70px; object-fit: cover; border: 1px solid #ccc; cursor: pointer;">
 
-                <img src="{{ asset('images/Kandang.png') }}" 
-                     onclick="changeMainImage('{{ asset('images/Kandang.png') }}')"
+                <img src="{{ cdn_url('images/Kandang.png') }}" 
+                     onclick="changeMainImage('{{ cdn_url('images/Kandang.png') }}')"
                      alt="Thumbnail 5" 
                      style="width: 70px; height: 70px; object-fit: cover; border: 1px solid #ccc; cursor: pointer;">
             </div>
@@ -118,7 +118,7 @@
 
     <div class="review" style="margin-top: 20px;">
         <div class="user" style="display: flex; align-items: center;">
-            <img src="{{ asset('images/billie.jpg') }}" class="avatar" style="width: 40px; height: 40px; border-radius: 50%;">
+            <img src="{{ cdn_url('images/billie.jpg') }}" class="avatar" style="width: 40px; height: 40px; border-radius: 50%;">
             <div class="name" style="margin-left: 10px; font-weight: bold;">Billie Eilish</div>
         </div>
         <div class="text" style="margin-left: 50px; margin-top: 5px;">Produk bagus banget!</div>
@@ -126,7 +126,7 @@
 
     <div class="review" style="margin-top: 20px;">
         <div class="user" style="display: flex; align-items: center;">
-            <img src="{{ asset('images/taylor.jpg') }}" class="avatar" style="width: 40px; height: 40px; border-radius: 50%;">
+            <img src="{{ cdn_url('images/taylor.jpg') }}" class="avatar" style="width: 40px; height: 40px; border-radius: 50%;">
             <div class="name" style="margin-left: 10px; font-weight: bold;">Taylor</div>
         </div>
         <div class="text" style="margin-left: 50px; margin-top: 5px;">Nenek saya jadi semangat budidaya maggot nih!</div>
@@ -134,7 +134,7 @@
 
     <div class="review" style="margin-top: 20px;">
         <div class="user" style="display: flex; align-items: center;">
-            <img src="{{ asset('images/selena gomez.jpg') }}" class="avatar" style="width: 40px; height: 40px; border-radius: 50%;">
+            <img src="{{ cdn_url('images/selena gomez.jpg') }}" class="avatar" style="width: 40px; height: 40px; border-radius: 50%;">
             <div class="name" style="margin-left: 10px; font-weight: bold;">Selena Gomez</div>
         </div>
         <div class="text" style="margin-left: 50px; margin-top: 5px;">Next beli lagi disini ah!</div>
@@ -142,7 +142,7 @@
 
     <div class="review" style="margin-top: 20px;">
         <div class="user" style="display: flex; align-items: center;">
-            <img src="{{ asset('images/billie.jpg') }}" class="avatar" style="width: 40px; height: 40px; border-radius: 50%;">
+            <img src="{{ cdn_url('images/billie.jpg') }}" class="avatar" style="width: 40px; height: 40px; border-radius: 50%;">
             <div class="name" style="margin-left: 10px; font-weight: bold;">songkang</div>
         </div>
         <div class="text" style="margin-left: 50px; margin-top: 5px;">Maggot nya bersih dan fresh, suka deh!</div>
@@ -150,7 +150,7 @@
 
     <div class="review" style="margin-top: 20px;">
         <div class="user" style="display: flex; align-items: center;">
-            <img src="{{ asset('images/niki.jpg') }}" class="avatar" style="width: 40px; height: 40px; border-radius: 50%;">
+            <img src="{{ cdn_url('images/niki.jpg') }}" class="avatar" style="width: 40px; height: 40px; border-radius: 50%;">
             <div class="name" style="margin-left: 10px; font-weight: bold;">niki zenfanya</div>
         </div>
         <div class="text" style="margin-left: 50px; margin-top: 5px;">Terpercaya sekali toko ini, ayo guys beli disini!</div>

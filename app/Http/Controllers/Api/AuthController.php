@@ -38,7 +38,7 @@ class AuthController extends Controller
             'username'    => $request->name, 
             'email'       => $request->email, 
             'password'    => Hash::make($request->password), 
-            'role'        => $request->role ?? 'pelanggan',
+            'role'        => 'pelanggan', // Keamanan: role tidak boleh ditentukan dari request
             'tanggal_daftar' => now(),
         ]); 
 

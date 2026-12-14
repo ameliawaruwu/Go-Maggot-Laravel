@@ -15,7 +15,7 @@ class GaleriApiController extends Controller
         $galeri = Galeri::all();
         $data = $galeri->map(function($item) {
             if ($item->gambar) {
-                $item->gambar_url = asset('photo/' . $item->gambar);
+                $item->gambar_url = cdn_url('photo/' . $item->gambar);
             } else {
                 $item->gambar_url = null;
             }
@@ -38,7 +38,7 @@ class GaleriApiController extends Controller
 
         // Tambahkan URL gambar lengkap
         if ($galeri->gambar) {
-            $galeri->gambar_url = asset('photo/' . $galeri->gambar);
+            $galeri->gambar_url = cdn_url('photo/' . $galeri->gambar);
         } else {
             $galeri->gambar_url = null;
         }
@@ -69,8 +69,8 @@ class GaleriApiController extends Controller
         $namaFile = null;
         if ($request->hasFile('gambar')) {
             $file = $request->file('gambar');
-            $namaFile = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('photo'), $namaFile);
+            $namaFile = time() . '_' . $file->hashName();
+            \App\Support\Cdn::put($file, 'photo', $namaFile);
         }
 
         // Simpan data
@@ -82,7 +82,7 @@ class GaleriApiController extends Controller
         
         // Tambahkan URL gambar lengkap ke respons
         if ($galeri->gambar) {
-            $galeri->gambar_url = asset('photo/' . $galeri->gambar);
+            $galeri->gambar_url = cdn_url('photo/' . $galeri->gambar);
         } else {
             $galeri->gambar_url = null;
         }
@@ -123,6 +123,7 @@ class GaleriApiController extends Controller
             // Hapus gambar lama (jika ada)
             if ($galeri->gambar) {
                 $oldPath = public_path('photo/' . $galeri->gambar);
+                \App\Support\Cdn::delete('photo/' . $galeri->gambar);
                 if (File::exists($oldPath)) {
                     File::delete($oldPath);
                 }
@@ -130,8 +131,8 @@ class GaleriApiController extends Controller
             
             // Upload gambar baru
             $file = $request->file('gambar');
-            $namaFile = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('photo'), $namaFile);
+            $namaFile = time() . '_' . $file->hashName();
+            \App\Support\Cdn::put($file, 'photo', $namaFile);
         }
 
         // Siapkan data untuk update
@@ -149,7 +150,7 @@ class GaleriApiController extends Controller
 
         // Tambahkan URL gambar lengkap ke respons
         if ($updatedGaleri->gambar) {
-            $updatedGaleri->gambar_url = asset('photo/' . $updatedGaleri->gambar);
+            $updatedGaleri->gambar_url = cdn_url('photo/' . $updatedGaleri->gambar);
         } else {
             $updatedGaleri->gambar_url = null;
         }
@@ -172,6 +173,7 @@ class GaleriApiController extends Controller
         // Hapus file gambar terkait
         if ($galeri->gambar) {
             $path = public_path('photo/' . $galeri->gambar);
+            \App\Support\Cdn::delete('photo/' . $galeri->gambar);
             if (File::exists($path)) {
                 File::delete($path);
             }

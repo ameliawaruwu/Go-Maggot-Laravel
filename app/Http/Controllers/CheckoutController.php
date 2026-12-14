@@ -91,7 +91,7 @@ class CheckoutController extends Controller
                 ], 401);
             }
 
-            foreach ($validated['cart'] as $item) {
+            foreach ($validated['cart'] as $i => $item) {
                 $produk = Produk::find($item['idproduk']);
                 if (!$produk) {
                     return response()->json([
@@ -105,6 +105,10 @@ class CheckoutController extends Controller
                         'message' => "Stok produk {$produk->nama_produk} tidak mencukupi. Tersedia: {$produk->stok}"
                     ], 400);
                 }
+
+                // Keamanan: harga & nama selalu diambil dari database, bukan dari browser
+                $validated['cart'][$i]['harga'] = (float) $produk->harga;
+                $validated['cart'][$i]['namaproduk'] = $produk->nama_produk;
             }
 
             session(['cart' => $validated['cart']]);
@@ -192,9 +196,15 @@ class CheckoutController extends Controller
         DB::beginTransaction();
         try {
             $idPesanan = $this->generateNewIdPesanan();
+
+            // Keamanan: hitung ulang harga dari database (jangan percaya harga dari session/browser)
             $totalHargaProduk = 0;
-            foreach ($cart as $item) {
-                $totalHargaProduk += ($item['harga'] ?? 0) * ($item['jumlah'] ?? 0);
+            foreach ($cart as $k => $item) {
+                $produkDb = Produk::find($item['idproduk'] ?? null);
+                if (!$produkDb) throw new \Exception('Produk tidak ditemukan.');
+                $cart[$k]['harga'] = (float) $produkDb->harga;
+                $cart[$k]['jumlah'] = max(1, (int) ($item['jumlah'] ?? 1));
+                $totalHargaProduk += $cart[$k]['harga'] * $cart[$k]['jumlah'];
             }
 
             $statusPesananString = 'Menunggu Pembayaran';
@@ -272,5 +282,17 @@ class CheckoutController extends Controller
                 ->with('error', 'Gagal memproses pesanan: ' . $e->getMessage())
                 ->withInput();
         }
+    }
+
+    // Halaman sukses checkout (route checkout.success sebelumnya tidak punya method -> error 500)
+    public function success()
+    {
+        $idPengguna = Auth::user()->id_pengguna ?? Auth::id();
+
+        $lastOrder = Pesanan::where('id_pengguna', $idPengguna)
+            ->orderBy('id_pesanan', 'desc')
+            ->first();
+
+        return view('checkout.success', compact('lastOrder'));
     }
 }

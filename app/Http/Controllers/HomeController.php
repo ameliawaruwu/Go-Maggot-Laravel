@@ -32,12 +32,12 @@ class HomeController extends Controller
 
         $photoPath = null;
         if ($request->hasFile('photo')) {
-            $photoPath = $request->file('photo')->store('reviews/photos', 'public');
+            $photoPath = \App\Support\Cdn::store($request->file('photo'), 'reviews/photos');
         }
 
         $videoPath = null;
         if ($request->hasFile('video')) {
-            $videoPath = $request->file('video')->store('reviews/videos', 'public');
+            $videoPath = \App\Support\Cdn::store($request->file('video'), 'reviews/videos');
         }
 
         // ✅ Ini sudah benar - pakai $request->user()

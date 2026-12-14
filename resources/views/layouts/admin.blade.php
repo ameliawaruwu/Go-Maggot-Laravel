@@ -10,6 +10,7 @@
     
     
     @stack('styles')
+    <link rel="stylesheet" href="{{ asset('css/admin/admin-responsive.css') }}">
 </head>
  <body>
 

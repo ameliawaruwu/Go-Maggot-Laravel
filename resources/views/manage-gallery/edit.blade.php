@@ -32,7 +32,7 @@
         <div class="mb-3">
             <label class="form-label d-block">Gambar Saat Ini</label>
             @if($galeri->gambar)
-                <img src="{{ asset('photo/'.$galeri->gambar) }}" alt="" style="height:100px;">
+                <img src="{{ cdn_url('photo/'.$galeri->gambar) }}" alt="" style="height:100px;">
             @else
                 <p class="text-muted">Tidak ada gambar.</p>
             @endif

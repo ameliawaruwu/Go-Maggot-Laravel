@@ -46,7 +46,7 @@ class ProfileController extends Controller
 
         // upload foto jika ada
         if ($request->hasFile('foto_profil')) {
-            $path = $request->file('foto_profil')->store('profile', 'public');
+            $path = \App\Support\Cdn::store($request->file('foto_profil'), 'profile');
             $pengguna->foto_profil = $path;
         }
 

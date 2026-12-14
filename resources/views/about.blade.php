@@ -7,7 +7,7 @@
 @section('content')
   <div class="about section">
     <div class="about-image">
-      <img src="{{ asset('images/about11-removebg-preview.png') }}" alt="About Illustration">
+      <img src="{{ cdn_url('images/about11-removebg-preview.png') }}" alt="About Illustration">
     </div>
     <div class="about-content">
       <h1><span>OUR STORY</span></h1>
@@ -25,7 +25,7 @@
 
   <div class="story section">
     <div class="story-image">
-      <img src="{{ asset('images/abt2.png') }}" alt="Story Image">
+      <img src="{{ cdn_url('images/abt2.png') }}" alt="Story Image">
     </div>
     <div class="story-content">
       <h1><span>OUR STORY</span></h1>

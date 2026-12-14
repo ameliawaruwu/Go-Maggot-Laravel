@@ -570,7 +570,7 @@ h1 {
 	.footer{
 		flex-direction: column;
 		gap: 5px;
-		background-image: url(../../images/footer-bg.jpg); 
+		background-image: url('https://api-cdn.kroombox.com/api/bridge/view/4ca1ce7f42213927'); 
 		background-repeat: no-repeat;
 		background-size: cover;
 		background-position: center center;
@@ -585,7 +585,7 @@ h1 {
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		background-image: url(../../images/brand-bg.jpg); 
+		background-image: url('https://api-cdn.kroombox.com/api/bridge/view/38f535e56c9c739a'); 
 		padding: 2% 3%;
 		border-radius: 40px;
      

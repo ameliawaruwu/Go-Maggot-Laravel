@@ -33,8 +33,10 @@ class AuthController extends Controller
             // Regenerasi session ID (keamanan)
             $request->session()->regenerate();
 
-            if ($request->filled('redirect')) {
-                return redirect()->to($request->input('redirect'));
+            // Keamanan: hanya izinkan redirect ke path internal (cegah open redirect)
+            $to = (string) $request->input('redirect', '');
+            if ($to !== '' && str_starts_with($to, '/') && !str_starts_with($to, '//') && !str_contains($to, '\\')) {
+                return redirect()->to($to);
             }
 
             

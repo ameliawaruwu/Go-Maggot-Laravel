@@ -18,7 +18,7 @@ class ProdukApiController extends Controller
         // Tambahkan URL gambar lengkap
         $data = $produk->map(function($item) {
             if ($item->gambar) {
-                $item->gambar_url = asset('photo/' . $item->gambar);
+                $item->gambar_url = cdn_url('photo/' . $item->gambar);
             } else {
                 $item->gambar_url = null;
             }
@@ -42,7 +42,7 @@ class ProdukApiController extends Controller
 
         // Tambahkan URL gambar lengkap
         if ($produk->gambar) {
-            $produk->gambar_url = asset('photo/' . $produk->gambar);
+            $produk->gambar_url = cdn_url('photo/' . $produk->gambar);
         } else {
             $produk->gambar_url = null;
         }
@@ -68,7 +68,7 @@ class ProdukApiController extends Controller
             'berat' => 'nullable|string',
             'harga' => 'required|numeric',
             'stok' => 'required|integer',
-            'gambar' => 'nullable', // Opsional, Maks 2MB
+            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048', // Opsional, Maks 2MB
         ]);
 
         if ($validator->fails()) {
@@ -81,8 +81,8 @@ class ProdukApiController extends Controller
         $namaFile = null;
         if ($request->hasFile('gambar')) {
             $file = $request->file('gambar');
-            $namaFile = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('photo'), $namaFile);
+            $namaFile = time() . '_' . $file->hashName();
+            \App\Support\Cdn::put($file, 'photo', $namaFile);
         }
 
         // Simpan data
@@ -102,7 +102,7 @@ class ProdukApiController extends Controller
         
         // Tambahkan URL gambar lengkap ke respons
         if ($produk->gambar) {
-            $produk->gambar_url = asset('photo/' . $produk->gambar);
+            $produk->gambar_url = cdn_url('photo/' . $produk->gambar);
         } else {
             $produk->gambar_url = null;
         }
@@ -135,7 +135,7 @@ class ProdukApiController extends Controller
             'berat' => 'nullable|string',
             'harga' => 'required|numeric',
             'stok' => 'required|integer',
-            'gambar' => 'nullable',
+            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
         ]);
 
         if ($validator->fails()) {
@@ -152,6 +152,7 @@ class ProdukApiController extends Controller
             // Hapus gambar lama (jika ada)
             if ($produk->gambar) {
                 $oldPath = public_path('photo/' . $produk->gambar);
+                \App\Support\Cdn::delete('photo/' . $produk->gambar);
                 if (File::exists($oldPath)) {
                     File::delete($oldPath);
                 }
@@ -159,8 +160,8 @@ class ProdukApiController extends Controller
             
             // Upload gambar baru
             $file = $request->file('gambar');
-            $namaFile = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('photo'), $namaFile);
+            $namaFile = time() . '_' . $file->hashName();
+            \App\Support\Cdn::put($file, 'photo', $namaFile);
         }
 
         // Siapkan data untuk update
@@ -185,7 +186,7 @@ class ProdukApiController extends Controller
 
         // Tambahkan URL gambar lengkap ke respons
         if ($updatedProduk->gambar) {
-            $updatedProduk->gambar_url = asset('photo/' . $updatedProduk->gambar);
+            $updatedProduk->gambar_url = cdn_url('photo/' . $updatedProduk->gambar);
         } else {
             $updatedProduk->gambar_url = null;
         }
@@ -208,6 +209,7 @@ class ProdukApiController extends Controller
         // Hapus file gambar terkait
         if ($produk->gambar) {
             $path = public_path('photo/' . $produk->gambar);
+            \App\Support\Cdn::delete('photo/' . $produk->gambar);
             if (File::exists($path)) {
                 File::delete($path);
             }

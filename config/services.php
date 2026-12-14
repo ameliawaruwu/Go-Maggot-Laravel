@@ -18,6 +18,18 @@ return [
         'token' => env('POSTMARK_TOKEN'),
     ],
 
+    // CDNKroombox Edge API (lihat openapi.yml). Kunci disimpan di .env, jangan di-commit.
+    'cdn' => [
+        'base_url'       => rtrim(env('CDN_BASE_URL', 'https://api-cdn.kroombox.com'), '/'),
+        'api_key'        => env('CDN_API_KEY'),
+        'project_id'     => env('CDN_PROJECT_ID'),
+        'signed_ttl'     => (int) env('CDN_SIGNED_TTL', 3600),
+        // opsional: path CA bundle jika curl.cainfo di php.ini tidak valid (verifikasi SSL tetap aktif)
+        'ca_bundle'      => env('CDN_CA_BUNDLE'),
+        // false = upload baru tetap disimpan lokal (mis. saat CDN belum dikonfigurasi)
+        'enabled'        => env('CDN_ENABLED', true),
+    ],
+
     'resend' => [
         'key' => env('RESEND_KEY'),
     ],

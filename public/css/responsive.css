@@ -1,0 +1,846 @@
+/* =====================================================================
+   GoMaggot - Responsive overrides (halaman user)
+   File ini dimuat PALING AKHIR di setiap layout user.
+   Semua aturan ada di dalam @media sehingga tampilan desktop TIDAK berubah.
+   ===================================================================== */
+
+/* Ikon menu & item khusus mobile: disembunyikan di desktop (tampilan desktop tetap sama) */
+.navbar .nav-ico, .navbar1 .nav-ico { display: none; }
+.nav-mobile-only { display: none !important; }
+
+/* Desktop: tombol hamburger tidak dipakai (keranjang.css memaksanya tampil) */
+@media (min-width: 1101px) {
+  .navbar .ri-menu-line, .navbar1 .ri-menu-line { display: none !important; }
+
+  /* Navbar halaman produk (ada ikon keranjang): satu baris & keranjang terlihat */
+  .navbar:has(.icon-cart) { flex-wrap: nowrap !important; padding: 0 5% !important; gap: 20px; }
+  .navbar:has(.icon-cart) > ul { margin: 0 !important; }
+  .navbar:has(.icon-cart) > ul li { margin-left: 28px !important; }
+  .navbar:has(.icon-cart) .nav-btn i { margin-right: 0 !important; }
+}
+
+/* ---------- Tablet & bawah (<= 1100px) : navbar jadi menu hamburger ---------- */
+@media (max-width: 1100px) {
+  html, body { overflow-x: hidden; }
+  img, video, iframe { max-width: 100%; }
+
+  .navbar, .navbar1 {
+    padding-left: 4% !important;
+    padding-right: 4% !important;
+  }
+  .navbar > ul, .navbar1 > ul {
+    position: absolute !important;
+    top: 100%;
+    left: -100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 10px 0 !important;
+    display: block !important;
+    background-color: rgba(0, 0, 0, 1) !important;
+    transition: left .5s;
+    z-index: 999;
+  }
+  .navbar > ul.showmenu, .navbar1 > ul.showmenu { left: 0 !important; }
+  .navbar > ul li, .navbar1 > ul li {
+    display: block !important;
+    margin: 0 !important;
+    padding: 14px 0 14px 10% !important;
+  }
+  .navbar > ul li a, .navbar1 > ul li a { color: rgb(121, 185, 0) !important; }
+  .navbar > ul li.nav-mobile-only, .navbar1 > ul li.nav-mobile-only { display: block !important; }
+  .navbar .ri-menu-line, .navbar1 .ri-menu-line { display: flex !important; cursor: pointer; }
+  .nav-btn { display: flex; align-items: center; gap: 6px; }
+
+}
+
+/* ---------- HP (<= 600px) ---------- */
+@media (max-width: 600px) {
+  .nav-btn button,
+  .nav-btn .ri-search-line { display: none !important; }
+
+
+  /* Tabel lebar dapat digeser horizontal, tidak merusak layout */
+  table { display: block; max-width: 100%; overflow-x: auto; }
+}
+
+/* =====================================================================
+   Penyesuaian per halaman
+   ===================================================================== */
+@media (max-width: 768px) {
+  /* Home: teks header tidak menimpa tombol */
+  .header-wrapper { padding-left: 6% !important; padding-right: 6% !important; }
+  .header-content { padding-left: 0 !important; width: 100% !important; }
+  .header-content p { position: static !important; width: 100% !important; }
+  .header-content h1 { line-height: 1.3 !important; }
+  .header-btns { flex-wrap: wrap; gap: 15px !important; }
+  .portofolio-wrapper { padding: 40px 6% !important; height: auto !important; min-height: 300px; }
+  .portofolio-btn { text-align: center; }
+  .portofolio-btn button { margin-left: 0 !important; }
+
+  /* Daftar produk & galeri: container lebar tetap -> fleksibel */
+  .main-content-wrapper > .container { max-width: 100% !important; }
+
+  /* Halaman Ayo Belajar */
+  #image { float: none !important; padding: 30px 5% 0 !important; text-align: center; }
+  #image img { height: auto; }
+  .Sub-topik { margin: 5% !important; }
+  .Sub-topik li { max-width: 100% !important; }
+
+  /* Galeri (slider) */
+  .main-content-wrapper > .container:has(> .slide) {
+    width: 94vw !important;
+    height: 70vh !important;
+    top: 45% !important;
+    overflow: hidden;
+  }
+  .container .slide .item { width: 90px !important; height: 140px !important; }
+  .slide .item:nth-child(1), .slide .item:nth-child(2) { width: 100% !important; height: 100% !important; margin-top: 0 !important; }
+  .slide .item:nth-child(3) { left: calc(100% - 200px) !important; }
+  .slide .item:nth-child(4) { left: calc(100% - 100px) !important; }
+  .slide .item:nth-child(n + 5) { left: 100% !important; opacity: 0 !important; }
+  .item .content { left: 20px !important; width: calc(100% - 40px) !important; }
+  .main-content-wrapper > .container:has(> .slide) .button { width: 100%; }
+}
+
+@media (max-width: 600px) {
+  /* Contact: kartu detail ditumpuk */
+  .contact-details { flex-direction: column; align-items: stretch; }
+  .contact-details .detail { margin: 0 !important; }
+  .contact-form { padding: 20px !important; margin: 20px 4% !important; }
+}
+
+/* =====================================================================
+   MOBILE (<= 768px): navigation bar mengambang di bawah layar
+   ===================================================================== */
+@media (max-width: 768px) {
+  body { padding-bottom: 96px !important; }
+
+  /* Header atas jadi ringkas: logo kiri, tombol bantuan kanan */
+  .navbar, .navbar1 {
+    height: 64px !important;
+    padding: 0 16px !important;
+    justify-content: space-between !important;
+  }
+  .navbar .logo a, .navbar1 .logo a { font-size: 26px !important; }
+  .navbar .ri-menu-line, .navbar1 .ri-menu-line { display: none !important; }
+  .nav-btn i, .nav-btn a i { margin-right: 0 !important; height: 38px !important; width: 38px !important; }
+  .nav-btn .ri-customer-service-2-fill { display: flex !important; }
+
+  /* Bottom nav */
+  .navbar > ul, .navbar1 > ul,
+  .navbar > ul.showmenu, .navbar1 > ul.showmenu {
+    position: fixed !important;
+    top: auto !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    width: auto !important;
+    height: 64px;
+    margin: 0 !important;
+    padding: 6px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    justify-content: space-around !important;
+    gap: 4px;
+    background: rgba(17, 24, 17, .92) !important;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(121, 185, 0, .25);
+    border-radius: 32px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    z-index: 1500 !important;
+    transition: none;
+  }
+  .navbar > ul li, .navbar1 > ul li,
+  .navbar > ul li.nav-mobile-only, .navbar1 > ul li.nav-mobile-only {
+    display: flex !important;
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+  }
+  .navbar > ul li a, .navbar1 > ul li a {
+    flex: 1;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    margin: 0 !important;
+    padding: 4px 2px !important;
+    border-radius: 14px;
+    color: rgba(255, 255, 255, .75) !important;
+    font-size: 11px !important;
+    line-height: 1.1;
+    text-decoration: none !important;
+    white-space: nowrap;
+    overflow: hidden;
+    transition: background-color .2s, color .2s;
+  }
+  .navbar > ul li a span, .navbar1 > ul li a span { overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  /* Ikon di dalam lingkaran; menu aktif = lingkaran hijau */
+  .navbar .nav-ico, .navbar1 .nav-ico {
+    display: flex !important;
+    align-items: center; justify-content: center;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    font-size: 20px; line-height: 1;
+    transition: background-color .2s, transform .2s;
+  }
+  .navbar > ul li a.is-active, .navbar1 > ul li a.is-active,
+  .navbar > ul li a:hover, .navbar1 > ul li a:hover {
+    color: #fff !important;
+    background: transparent !important;
+  }
+  .navbar > ul li a:hover .nav-ico, .navbar1 > ul li a:hover .nav-ico { background: rgba(255, 255, 255, .12); }
+  .navbar > ul li a.is-active .nav-ico, .navbar1 > ul li a.is-active .nav-ico {
+    background: rgb(121, 185, 0);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(121, 185, 0, .45);
+  }
+  .navbar > ul li a.is-active span, .navbar1 > ul li a.is-active span { color: rgb(160, 220, 40); font-weight: 600; }
+
+  /* Header mobile: logo rata kiri, tombol rata kanan dalam satu baris */
+  .navbar, .navbar1 {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+
+  /* Elemen fixed lain di pojok bawah tidak tertutup bottom nav */
+  .cartTab { z-index: 2000 !important; padding-bottom: 20px; }
+
+  /* =========================== Halaman Produk =========================== */
+  .main-content-wrapper > .container:has(> .listProduct) {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 20px 14px 10px !important;
+    margin: 0 !important;
+  }
+  .listProduct {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    margin-bottom: 20px !important;
+  }
+  .listProduct .item {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px !important;
+    padding: 12px !important;
+    border-radius: 16px !important;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
+  }
+  .listProduct .item img {
+    width: 100% !important;
+    height: 120px !important;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 8px rgba(102, 101, 100, .35)) !important;
+    margin-bottom: 4px;
+  }
+  .listProduct .item h2 {
+    font-size: 15px !important;
+    margin: 0 !important;
+    line-height: 1.3;
+    min-height: 2.6em;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .listProduct .item .harga { font-size: 13px; padding: 6px !important; margin: 0 !important; border-radius: 10px; }
+  .listProduct .item .stok { font-size: 12px; margin: 0 !important; }
+  .listProduct .item a { display: block; margin-top: auto; }
+  .listProduct .item button {
+    width: 100% !important;
+    margin-top: 6px !important;
+    padding: 8px 6px !important;
+    font-size: 13px !important;
+    line-height: 1.2;
+    border-radius: 10px !important;
+  }
+  .tulisan { padding: 36px 16px !important; }
+  .tulisan h2 { font-size: 1.5rem; margin: 0; }
+}
+
+@media (max-width: 340px) {
+  .navbar > ul li a, .navbar1 > ul li a { font-size: 10px !important; }
+}
+
+/* =====================================================================
+   FOOTER RINGKAS (semua ukuran layar)
+   Satu sumber gaya footer untuk semua halaman user, menimpa gaya footer
+   lama yang tersebar di banyak file CSS.
+   ===================================================================== */
+.footer.section {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  height: auto !important;
+  padding: 40px 6% 0 !important;
+}
+.footer .footer_top {
+  width: 100% !important;
+  max-width: 1100px;
+  height: auto !important;
+  padding: 12px 22px !important;
+  border-radius: 18px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.footer .footer_top h1 { font-size: 1.05rem !important; font-weight: 500 !important; margin: 0 !important; }
+.footer .footer_follow { gap: 10px !important; }
+.footer .footer_follow h2 { font-size: .95rem !important; margin: 0 !important; }
+.footer .footer_social i {
+  width: 34px !important; height: 34px !important;
+  font-size: 1.15rem !important; border-radius: 9px !important;
+}
+
+.footer .footer_grid {
+  width: 100% !important;
+  max-width: 1100px;
+  margin: 28px auto 20px !important;
+  padding: 0 !important;
+  display: grid !important;
+  grid-template-columns: 1.4fr 1fr 1fr 1.4fr !important;
+  gap: 28px !important;
+}
+.footer .footer_col { gap: 2px; }
+.footer .footer_col .logo a { font-size: 26px !important; }
+.footer .footer_col h2 { font-size: 1.1rem !important; font-weight: 600 !important; margin: 0 0 10px !important; }
+.footer .footer_col p { font-size: .88rem !important; line-height: 1.55; margin: 6px 0 !important; }
+.footer .footer_col h3 { font-size: .88rem !important; margin: 4px 0 !important; display: flex; align-items: center; gap: 6px; }
+.footer .footer_col a { font-size: .9rem !important; margin: 3px 0 !important; display: inline-flex; align-items: center; }
+.footer .footer_col a i { font-size: 1rem !important; }
+
+.footer .footer_news { display: flex; width: 100%; gap: 8px; margin-top: 6px; }
+.footer .footer_news input {
+  flex: 1; min-width: 0;
+  width: auto !important;
+  height: 42px !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  font-size: .9rem !important;
+  border-radius: 12px !important;
+}
+.footer .footer_news input::placeholder { color: rgba(255, 255, 255, .7); }
+.footer .footer_news button {
+  width: auto !important;
+  height: 42px !important;
+  padding: 0 16px !important;
+  margin: 0 !important;
+  font-size: .9rem !important;
+  border-radius: 12px !important;
+  white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+.footer .footer_bottom {
+  width: 100% !important;
+  max-width: 1100px;
+  padding: 14px 0 !important;
+}
+.footer .footer_bottom p { font-size: .82rem !important; margin: 0 !important; }
+
+/* Tablet */
+@media (max-width: 1100px) {
+  .footer .footer_grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 22px 28px !important; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .footer.section { padding: 26px 16px 0 !important; }
+  .footer .footer_top {
+    flex-direction: column !important;
+    padding: 12px 14px !important;
+    gap: 8px;
+    text-align: center;
+  }
+  .footer .footer_top h1 { font-size: .95rem !important; }
+  .footer .footer_follow h2 { display: none; }
+  .footer .footer_social i { width: 32px !important; height: 32px !important; font-size: 1.05rem !important; }
+
+  .footer .footer_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 18px 16px !important;
+    margin: 20px auto 14px !important;
+  }
+  .footer .footer_col--brand,
+  .footer .footer_col--news { grid-column: 1 / -1; }
+  .footer .footer_col--brand p { display: none; } /* teks placeholder, hemat ruang */
+  .footer .footer_col h2 { font-size: 1rem !important; margin-bottom: 6px !important; }
+  .footer .footer_col a, .footer .footer_col h3 { font-size: .85rem !important; }
+  .footer .footer_col--news p { display: none; }
+  .footer .footer_bottom { padding: 12px 0 !important; }
+  .footer .footer_bottom p { font-size: .75rem !important; }
+}
+
+/* =====================================================================
+   Ikon keranjang di header (samping ikon bantuan) - semua ukuran layar
+   ===================================================================== */
+.nav-btn .icon-cart {
+  position: relative !important;
+  right: auto !important; left: auto !important; top: auto !important;
+  width: 38px !important;
+  height: 38px !important;
+  margin: 0 !important;
+  flex: 0 0 auto;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(121, 185, 0) !important;
+  border-radius: 9px !important;
+  cursor: pointer;
+  transition: background-color .2s;
+}
+.nav-btn .icon-cart:hover { background-color: rgb(0, 128, 0) !important; }
+.nav-btn .icon-cart svg { width: 24px !important; height: 24px !important; margin: 0 !important; color: #fff; }
+.nav-btn .icon-cart span {
+  position: absolute !important;
+  top: -6px !important; right: -6px !important; left: auto !important;
+  min-width: 20px !important; width: auto !important; height: 20px !important;
+  padding: 0 5px;
+  border-radius: 999px !important;
+  border: 2px solid #000;
+  background: #e11d1d !important;
+  color: #fff;
+  font-size: 11px; font-weight: 600; line-height: 1;
+  display: flex !important; align-items: center; justify-content: center;
+}
+
+@media (max-width: 768px) {
+  /* Header rapi: logo di kiri, tombol bantuan + keranjang di kanan */
+  .navbar .logo, .navbar1 .logo { margin: 0 !important; padding: 0 !important; }
+  .navbar .nav-btn, .navbar1 .nav-btn { margin: 0 !important; padding: 0 !important; gap: 10px !important; }
+  .navbar .nav-btn a, .navbar1 .nav-btn a { margin: 0 !important; }
+}
+
+/* Layar sangat kecil: kartu produk tetap 2 kolom, isi diperkecil */
+@media (max-width: 380px) {
+  .main-content-wrapper > .container:has(> .listProduct) { padding: 16px 10px 8px !important; }
+  .listProduct { gap: 10px !important; }
+  .listProduct .item { padding: 10px !important; border-radius: 14px !important; }
+  .listProduct .item img { height: 96px !important; }
+  .listProduct .item h2 { font-size: 13.5px !important; }
+  .listProduct .item .harga { font-size: 12px; padding: 5px !important; }
+  .listProduct .item .stok { font-size: 11px; }
+  .listProduct .item button { font-size: 12px !important; padding: 7px 4px !important; }
+}
+
+/* =====================================================================
+   HALAMAN ABOUT - tablet & mobile: satu kolom, jarak rapat
+   ===================================================================== */
+@media (max-width: 900px) {
+  .about.section, .story.section {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 18px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 90px 6% 40px !important;
+  }
+  .story.section { padding-top: 20px !important; padding-bottom: 50px !important; }
+
+  .about-image, .story-image {
+    width: 100% !important;
+    max-width: 380px;
+    margin: 0 auto !important;
+    display: flex; justify-content: center;
+  }
+  .about-image img, .story-image img {
+    width: 100% !important;
+    max-width: 340px !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+  .story-image { order: 0; }
+
+  .about-content, .story-content {
+    width: 100% !important;
+    max-width: 640px;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .about-content h1, .story-content h1 {
+    font-size: 2.3rem !important;
+    line-height: 1.1 !important;
+    margin: 0 0 12px !important;
+  }
+  .about-card, .story-card { margin: 0 !important; padding: 0 !important; width: 100% !important; }
+  .about-text h2 { font-size: 1.2rem !important; line-height: 1.35 !important; margin: 0 0 8px !important; }
+  .about-text p, .story-text p {
+    font-size: .98rem !important;
+    line-height: 1.7 !important;
+    margin: 0 !important;
+    text-align: justify;
+  }
+  .story-content hr { margin: 22px 0 0 !important; }
+  #aboutMoreBtn { margin-top: 20px !important; }
+}
+
+@media (max-width: 480px) {
+  .about.section { padding-top: 80px !important; }
+  .about-image img, .story-image img { max-width: 280px !important; }
+  .about-content h1, .story-content h1 { font-size: 2rem !important; }
+  .about-text p, .story-text p { text-align: left; }
+}
+
+/* =====================================================================
+   BERANDA - "Follow Us" tetap di tepi kiri hero (tablet & mobile)
+   ===================================================================== */
+@media (max-width: 1100px) {
+  .header-wrapper { position: relative !important; }
+  .header-wrapper .sosial {
+    position: absolute !important;
+    top: 50% !important;
+    left: 10px !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column-reverse !important;
+    align-items: center !important;
+    gap: 10px !important;
+    z-index: 5;
+  }
+  .header-wrapper .sosial h3 {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: .75rem !important;
+    letter-spacing: 2px;
+    margin: 0 !important;
+    width: auto !important; height: auto !important;
+  }
+  .header-wrapper .sosial .Line { width: 1px !important; height: 36px !important; margin: 0 !important; }
+  .header-wrapper .sosial .sosial_icons {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: auto !important; height: auto !important;
+    margin: 0 !important;
+  }
+  .header-wrapper .sosial .sosial_icons i {
+    width: 32px !important; height: 32px !important;
+    font-size: 1rem !important;
+    margin: 0 !important;
+    transform: none !important;
+    display: flex !important; align-items: center; justify-content: center;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .35);
+    backdrop-filter: blur(4px);
+  }
+  /* Beri ruang agar teks hero tidak tertutup ikon */
+  .header-wrapper .header-content { padding-left: 52px !important; }
+}
+
+/* =====================================================================
+   BERANDA - "Our Best Seller Products": 2 kolom per baris (tablet & mobile)
+   ===================================================================== */
+@media (max-width: 900px) {
+  .products { padding: 40px 4% !important; }
+  .products h1 { font-size: 1.6rem !important; margin-bottom: 20px !important; text-align: center; }
+  .products .all-products {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    align-items: stretch !important;
+    justify-items: stretch !important;
+    width: 100% !important;
+    max-width: 640px;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+  .products .product {
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 10px !important;
+    border-radius: 16px !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .products .product img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 12px !important;
+    margin: 0 !important;
+  }
+  .products .product-info {
+    flex: 1;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center;
+    text-align: center;
+    padding: 10px 0 0 !important;
+    margin: 0 !important;
+  }
+  .products .product-title { font-size: .95rem !important; margin: 0 0 4px !important; line-height: 1.3; }
+  .products .product-price { font-size: .82rem !important; margin: 0 0 10px !important; }
+  .products .product-btn {
+    margin-top: auto !important;
+    width: 100%;
+    padding: 8px 6px !important;
+    font-size: .85rem !important;
+    text-align: center;
+    border-radius: 10px !important;
+  }
+}
+
+/* BERANDA - tombol hero (Let's Talk & Watch Video) diberi jarak */
+@media (max-width: 1100px) {
+  .header-content .header-btns {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    margin-top: 22px !important;
+  }
+  .header-content .header-btns button {
+    flex: 1 1 130px;
+    max-width: 200px;
+    margin: 0 !important;
+    padding: 11px 14px !important;
+    font-size: .95rem !important;
+    white-space: nowrap;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+}
+
+/* =====================================================================
+   BERANDA - "Bagaimana Cara Budidaya Maggot?" + video YouTube
+   ===================================================================== */
+/* Video selalu rasio 16:9 mengikuti lebar layar (semua ukuran) */
+.content-maggot .video-section iframe {
+  width: 100% !important;
+  max-width: 1100px;
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  display: block;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .content-maggot { padding: 40px 0 !important; }
+  .content-maggot .video-text {
+    margin: 0 !important;
+    padding: 0 6% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 12px;
+  }
+  .content-maggot .video-text h1 {
+    font-size: 1.6rem !important;
+    line-height: 1.25 !important;
+    margin: 0 !important;
+    text-align: center !important;
+  }
+  .content-maggot .video-text center { width: 100%; }
+  .content-maggot .video-text p {
+    width: 100% !important;
+    max-width: 560px;
+    margin: 0 auto !important;
+    font-size: .95rem !important;
+    line-height: 1.65 !important;
+    color: #444;
+  }
+  .content-maggot .video-section {
+    height: auto !important;
+    margin: 22px 0 0 !important;
+    padding: 0 4% !important;
+  }
+  .content-maggot .video-section iframe {
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .18);
+  }
+}
+
+/* =====================================================================
+   PANEL KERANJANG (halaman produk) - semua ukuran layar
+   Urutan: judul -> daftar (scroll) -> total -> tombol Tutup / Checkout
+   ===================================================================== */
+.cartTab {
+  width: 400px !important;
+  max-width: 100vw;
+  display: flex !important;
+  flex-direction: column !important;
+  inset: 0 -110% 0 auto !important;
+  padding: 0 !important;
+  background-color: #2f2e2c !important;
+  box-shadow: -12px 0 30px rgba(0, 0, 0, .35);
+  transition: inset .35s ease !important;
+  z-index: 2000 !important;
+}
+body.showCart .cartTab { inset: 0 0 0 auto !important; }
+
+.cartTab h1 {
+  flex: 0 0 auto;
+  padding: 22px 20px 14px !important;
+  margin: 0 !important;
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+.cartTab .ListCart {
+  order: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 14px !important;
+}
+.cartTab #loadingCartMessage,
+.cartTab #emptyCartMessage {
+  order: 2;
+  margin: auto 0 !important;
+  padding: 30px 20px !important;
+  text-align: center;
+  color: rgba(255, 255, 255, .7);
+}
+.cartTab #emptyCartMessage::before {
+  content: "\1F6D2";
+  display: block;
+  font-size: 2.4rem;
+  margin-bottom: 8px;
+  opacity: .6;
+}
+
+.cartTab .total-price-cart {
+  order: 3;
+  flex: 0 0 auto;
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 !important;
+  padding: 14px 20px !important;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  font-size: 1rem;
+}
+.cartTab .total-price-cart #totalPriceDisplay { font-weight: 700; font-size: 1.15rem; color: rgb(160, 220, 40); }
+
+.cartTab .btn {
+  order: 4;
+  flex: 0 0 auto;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px;
+  padding: 0 20px 20px !important;
+  margin: 0 !important;
+  height: auto !important;
+}
+.cartTab .btn button {
+  width: 100% !important;
+  height: 48px !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  font-family: "Poppins", sans-serif !important;
+  font-size: .95rem !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: filter .2s, transform .1s;
+}
+.cartTab .btn button:active { transform: scale(.98); }
+.cartTab .btn .close {
+  background: transparent !important;
+  color: #eee !important;
+  border: 1.5px solid rgba(255, 255, 255, .35) !important;
+}
+.cartTab .btn .close:hover { background: rgba(255, 255, 255, .08) !important; }
+.cartTab .btn #checkoutBtn {
+  background: linear-gradient(135deg, rgb(121, 185, 0), rgb(0, 128, 0)) !important;
+  color: #fff !important;
+}
+.cartTab .btn #checkoutBtn:hover:not([disabled]) { filter: brightness(1.08); }
+.cartTab .btn #checkoutBtn[disabled] { background: #5a5955 !important; color: rgba(255,255,255,.6) !important; }
+
+/* Item keranjang */
+.cartTab .ListCart .item {
+  display: grid !important;
+  grid-template-columns: 56px 1fr auto !important;
+  grid-template-areas:
+    "img name  qty"
+    "img price del";
+  gap: 4px 12px !important;
+  align-items: center;
+  text-align: left !important;
+  padding: 10px !important;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .05) !important;
+  font-size: 14px !important;
+}
+.cartTab .ListCart .item .image { grid-area: img; }
+.cartTab .ListCart .item .image img {
+  width: 56px !important; height: 56px !important;
+  object-fit: contain; border-radius: 10px; background: rgba(255, 255, 255, .08);
+}
+.cartTab .ListCart .item .name { grid-area: name; font-weight: 600; line-height: 1.3; }
+.cartTab .ListCart .item .totalPrice { grid-area: price; color: rgb(160, 220, 40); font-size: 13px; }
+.cartTab .ListCart .item .quantity { grid-area: qty; display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
+.cartTab .ListCart .item .quantity span { width: 26px !important; height: 26px !important; line-height: 26px; text-align: center; }
+.cartTab .ListCart .item .remove-item-btn {
+  grid-area: del;
+  justify-self: end;
+  background: transparent; border: 0;
+  color: #ff8a80; font-size: 12px; cursor: pointer; padding: 2px 4px;
+}
+
+/* Mobile: panel selebar layar, konten di belakang tidak ikut bergeser */
+@media (max-width: 600px) {
+  .cartTab { width: 100% !important; }
+  body.showCart .container { transform: none !important; }
+  body.showCart .navbar > ul { display: none !important; } /* sembunyikan bottom nav saat keranjang terbuka */
+  .cartTab .btn { padding-bottom: calc(20px + env(safe-area-inset-bottom)) !important; }
+}
+.cartTab .ListCart:empty { flex: 0 0 0; padding: 0 !important; }
+.cartTab .ListCart .item .remove-item-btn {
+  width: auto !important; height: auto !important;
+  margin: 0 !important;
+  padding: 3px 10px !important;
+  background: rgba(255, 82, 82, .12) !important;
+  color: #ff8a80 !important;
+  border: 0 !important; border-radius: 8px !important;
+  font-size: 12px !important; font-weight: 500;
+  box-shadow: none !important;
+}
+.cartTab .ListCart .item .remove-item-btn:hover { background: rgba(255, 82, 82, .25) !important; }
+
+/* =====================================================================
+   Avatar profil di header (user login)
+   - Ikon pengganti (tanpa foto) selalu terlihat, tidak lagi kotak kosong
+   - Mobile: disembunyikan, karena profil sudah ada di bottom nav ("Profil")
+   ===================================================================== */
+.nav-btn .nav-avatar i {
+  display: flex !important;
+  align-items: center; justify-content: center;
+  width: 100%; height: 100%;
+  margin: 0 !important; padding: 0 !important;
+  background: transparent !important;
+  color: #fff !important;
+  font-size: 1.3rem !important;
+}
+@media (max-width: 768px) {
+  .nav-btn .nav-avatar { display: none !important; }
+}

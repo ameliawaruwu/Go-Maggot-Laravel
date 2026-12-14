@@ -26,7 +26,7 @@ class ProdukSeeder extends Seeder
                     'berat'            => '500 gr',
                     'harga'            => 25000,
                     'stok'             => 50,
-                    'gambar'           => null,
+                    'gambar'           => '1763857285_Bibit-remove-bg.png',
                 ],
                
                 [
@@ -40,7 +40,7 @@ class ProdukSeeder extends Seeder
                     'berat'            => '1 Kg',
                     'harga'            => 50000,
                     'stok'             => 100,
-                    'gambar'           => null,
+                    'gambar'           => '1764045510_maggot removebg.png',
                 ],
               
                 [
@@ -54,7 +54,7 @@ class ProdukSeeder extends Seeder
                     'berat'            => '1 Kg',
                     'harga'            => 15000,
                     'stok'             => 87,
-                    'gambar'           => null,
+                    'gambar'           => '1763914928_kompos remove bg.png',
                 ],
               
                 [
@@ -68,7 +68,7 @@ class ProdukSeeder extends Seeder
                     'berat'            => '5 Kg',
                     'harga'            => 150000,
                     'stok'             => 60,
-                    'gambar'           => null,
+                    'gambar'           => '1763857489_Kandang.png',
                 ],
                 
                 [
@@ -82,7 +82,7 @@ class ProdukSeeder extends Seeder
                     'berat'            => '2 Kg',
                     'harga'            => 85000,
                     'stok'             => 20,
-                    'gambar'           => null,
+                    'gambar'           => '1763857391_Bundling Maggot.png',
                 ],
                
                 [
@@ -96,7 +96,7 @@ class ProdukSeeder extends Seeder
                     'berat'            => '5 Kg',
                     'harga'            => 120000,
                     'stok'             => 23,
-                    'gambar'           => null,
+                    'gambar'           => '1763857515_Bundling Maggot.png',
                 ],
 
                 [
@@ -110,7 +110,7 @@ class ProdukSeeder extends Seeder
                     'berat'            => '5 Kg',
                     'harga'            => 120000,
                     'stok'             => 34,
-                    'gambar'           => null,
+                    'gambar'           => '1763857541_Bundling Maggot.png',
                 ],
 
                 [
@@ -124,7 +124,7 @@ class ProdukSeeder extends Seeder
                     'berat'            => '5 Kg',
                     'harga'            => 120000,
                     'stok'             => 60,
-                    'gambar'           => null,
+                    'gambar'           => '1764547392_Bundling Maggot.png',
                 ],
 
                 

@@ -48,8 +48,8 @@ class ManageGalleryController extends Controller
         $namaFile = null;
         if ($request->hasFile('gambar')) {
             $file = $request->file('gambar');
-            $namaFile = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('photo'), $namaFile);
+            $namaFile = time() . '_' . $file->hashName();
+            \App\Support\Cdn::put($file, 'photo', $namaFile);
         }
 
         Galeri::create([
@@ -82,14 +82,15 @@ class ManageGalleryController extends Controller
         if ($request->hasFile('gambar')) {
             if ($galeri->gambar) {
                 $oldPath = public_path('photo/' . $galeri->gambar);
+                \App\Support\Cdn::delete('photo/' . $galeri->gambar);
                 if (File::exists($oldPath)) {
                     File::delete($oldPath);
                 }
             }
 
             $file = $request->file('gambar');
-            $namaFile = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('photo'), $namaFile);
+            $namaFile = time() . '_' . $file->hashName();
+            \App\Support\Cdn::put($file, 'photo', $namaFile);
         }
 
         $galeri->update([
@@ -107,6 +108,7 @@ class ManageGalleryController extends Controller
 
         if ($galeri->gambar) {
             $path = public_path('photo/' . $galeri->gambar);
+            \App\Support\Cdn::delete('photo/' . $galeri->gambar);
             if (File::exists($path)) {
                 File::delete($path);
             }

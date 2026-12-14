@@ -14,7 +14,7 @@
 
   <div class="footer_grid">
 
-    <div class="footer_col">
+    <div class="footer_col footer_col--brand">
       <div class="logo">
         <a href="{{ route('home') }}"><span>Go</span>Maggot</a>
       </div>
@@ -32,11 +32,13 @@
       <a href="{{ route('study.index') }}"><i class="ri-arrow-right-s-line"></i>Blog</a>
 
       @auth
-      <form action="{{ route('logout') }}" method="POST" style="display:inline;">
+      {{-- Logout tetap tampil sebagai link (sama seperti menu lain), dikirim via POST + CSRF --}}
+      <a href="{{ route('logout') }}"
+         onclick="event.preventDefault(); document.getElementById('footer-logout-form').submit();">
+        <i class="ri-arrow-right-s-line"></i>Logout
+      </a>
+      <form id="footer-logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
           @csrf
-          <button type="submit">
-            <i class="ri-arrow-right-s-line"></i>Logout
-          </button>
       </form>
       @else
       <a href="{{ route('login') }}"><i class="ri-arrow-right-s-line"></i>Login</a>
@@ -53,16 +55,18 @@
       <a href="{{ route('portfolio') }}"><i class="ri-arrow-right-s-line"></i>Portofolios</a>
     </div>
 
-    <div class="footer_col">
+    <div class="footer_col footer_col--news">
       <h2>Newsletter</h2>
       <p>Subscribe Our NewsLetter</p>
-      <input type="text" placeholder="Enter Email">
-      <button>Subscribe <i class="ri-arrow-drop-right-line"></i></button>
+      <div class="footer_news">
+        <input type="email" placeholder="Enter Email" aria-label="Email newsletter">
+        <button type="button">Subscribe <i class="ri-arrow-drop-right-line"></i></button>
+      </div>
     </div>
 
   </div>
 
   <div class="footer_bottom">
-    <p>© 2024 GoMaggot. All Right Reserved <a href="#">maggotinfo.com</a></p>
+    <p>© 2024 GoMaggot. All Right Reserved</p>
   </div>
 </div>

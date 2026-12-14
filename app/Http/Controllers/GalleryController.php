@@ -21,7 +21,7 @@ class GalleryController extends Controller
             return [
                 'name'        => $item->keterangan, 
                 'description' => $item->keterangan, 
-                'imageUrl'    => asset('photo/' . $item->gambar), 
+                'imageUrl'    => cdn_url('photo/' . $item->gambar), 
                 'link'        => $linkTarget,
             ];
         });

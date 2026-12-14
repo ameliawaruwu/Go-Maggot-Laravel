@@ -54,7 +54,7 @@
 
                             <td>
                                 @if($prd->gambar)
-                                    <img src="{{ asset('photo/' . $prd->gambar) }}" 
+                                    <img src="{{ cdn_url('photo/' . $prd->gambar) }}" 
                                          style="width: 50px; height: 50px; border-radius: 10px; object-fit: cover;" 
                                          alt="Img">
                                 @else
@@ -89,12 +89,13 @@
                                         <i class='bx bxs-edit-alt'></i>
                                     </a>
 
-                                    <a href="/manageProduk-hapus/{{ $prd->id_produk }}" 
+                                    <a href="#" 
                                        class="btn btn-sm btn-secondary" 
-                                       onclick="return confirm('Yakin ingin menghapus produk {{ $prd->nama_produk }}?')"
+                                       onclick="if (confirm('Yakin ingin menghapus produk {{ $prd->nama_produk }}?')) { this.nextElementSibling.submit(); } return false;"
                                        title="Hapus">
                                         <i class='bx bxs-trash'></i>
                                     </a>
+<form method="POST" action="/manageProduk-hapus/{{ $prd->id_produk }}" style="display:none">@csrf</form>
                                 </div>
                             </td>
                         </tr>

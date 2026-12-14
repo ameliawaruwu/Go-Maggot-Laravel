@@ -82,7 +82,7 @@
                     <label for="gambar" class="form-label">Upload Gambar Produk </label>
                     @if($produk->gambar)
                         <div class="mb-2">
-                            <img src="{{ asset('photo/' . $produk->gambar) }}" style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;" alt="Current Image">
+                            <img src="{{ cdn_url('photo/' . $produk->gambar) }}" style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;" alt="Current Image">
                             <small class="d-block text-muted">Gambar saat ini</small>
                         </div>
                     @endif

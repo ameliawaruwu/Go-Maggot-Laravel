@@ -20,7 +20,7 @@
       <div class="side-user">
         <div class="side-avatar">
           @if($hasPhoto)
-            <img src="{{ asset('storage/' . $pengguna->foto_profil) }}" alt="Avatar">
+            <img src="{{ cdn_url('storage/' . $pengguna->foto_profil) }}" alt="Avatar">
           @else
             <i class="ri-user-line"></i>
           @endif
@@ -141,7 +141,7 @@
           <div class="photo-area">
             <div class="photo-circle">
               @if($hasPhoto)
-                <img src="{{ asset('storage/' . $pengguna->foto_profil) }}" alt="Avatar">
+                <img src="{{ cdn_url('storage/' . $pengguna->foto_profil) }}" alt="Avatar">
               @else
                 <i class="ri-user-line"></i>
               @endif

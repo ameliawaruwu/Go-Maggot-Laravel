@@ -627,7 +627,7 @@ h1{
 .footer{
   flex-direction: column;
   gap: 5px;
-  background-image: url(../../images/footer-bg.jpg);
+  background-image: url('https://api-cdn.kroombox.com/api/bridge/view/4ca1ce7f42213927');
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center center;

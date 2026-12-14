@@ -74,7 +74,7 @@
                                 <td>{{ $article->tanggal }}</td>
                                 <td>
                                     @if ($article->gambar)
-                                        <img src="{{ asset('photo/' . $article->gambar) }}" alt="{{ $article->judul }}" style="width: 70px; height: 50px; object-fit: cover; border-radius: 5px;">
+                                        <img src="{{ cdn_url('photo/' . $article->gambar) }}" alt="{{ $article->judul }}" style="width: 70px; height: 50px; object-fit: cover; border-radius: 5px;">
                                     @else
                                         -
                                     @endif

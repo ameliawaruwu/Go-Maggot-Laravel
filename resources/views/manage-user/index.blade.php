@@ -50,7 +50,7 @@
                                 <td>{{ $pgn->email }}</td>
                                 <td>
                                     @if($pgn->foto_profil)
-                                        <img src="{{ asset('photo/' . $pgn->foto_profil) }}" 
+                                        <img src="{{ cdn_url('photo/' . $pgn->foto_profil) }}" 
                                              style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;" 
                                              alt="Foto Profil">
                                     @else
@@ -69,12 +69,13 @@
                                            style="padding: 5px 10px; border-radius: 5px; text-decoration: none; background-color: #ffc107;">
                                             <i class='bx bxs-edit'></i>
                                         </a>
-                                        <a href="/manageUser-hapus/{{ $pgn->id_pengguna }}" 
+                                        <a href="#" 
                                            class="btn btn-sm btn-danger" 
-                                           onclick="return confirm('Yakin ingin menghapus user {{ $pgn->username }}?')"
+                                           onclick="if (confirm('Yakin ingin menghapus user {{ $pgn->username }}?')) { this.nextElementSibling.submit(); } return false;"
                                            style="padding: 5px 10px; border-radius: 5px; text-decoration: none; background-color: #dc3545; color: white;">
                                             <i class='bx bxs-trash'></i>
                                         </a>
+<form method="POST" action="/manageUser-hapus/{{ $pgn->id_pengguna }}" style="display:none">@csrf</form>
                                     </div>
                                 </td>
                             </tr>

@@ -46,14 +46,14 @@ class ManagePublicationController extends Controller
             'penulis' => 'required|string|max:255',
             'konten' => 'required|string',
             'hak_cipta' => 'required|string|max:255',
-            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048'
+            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
         ]);
 
         $namaFile =  null;
         if($req->hasFile('gambar')){
             $file = $req->file('gambar'); 
-            $namaFile = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('photo'), $namaFile); 
+            $namaFile = time() . '_' . $file->hashName();
+            \App\Support\Cdn::put($file, 'photo', $namaFile); 
         }
 
         $validated['gambar'] = $namaFile;
@@ -71,6 +71,7 @@ class ManagePublicationController extends Controller
         $artikel = Artikel::findOrFail($id_artikel);
         if ($artikel->gambar){
             $path = public_path('photo/' . $artikel->gambar);
+            \App\Support\Cdn::delete('photo/' . $artikel->gambar);
             if (File::exists($path)) {
                 File::delete($path);
             }
@@ -98,21 +99,22 @@ class ManagePublicationController extends Controller
             'penulis' => 'required|string|max:255',
             'konten' => 'required|string',
             'hak_cipta' => 'required|string|max:255',
-            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048'
+            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
         ]);
 
         if($req->hasFile('gambar')){
             // Hapus gambar lama jika ada
             if($artikel->gambar) {
                 $oldPath = public_path('photo/' . $artikel->gambar);
+                \App\Support\Cdn::delete('photo/' . $artikel->gambar);
                 if (File::exists($oldPath)){
                     File::delete($oldPath);
                 }
             }
             // Upload gambar baru
             $file = $req->file('gambar');
-            $namaFile = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('photo'), $namaFile);
+            $namaFile = time() . '_' . $file->hashName();
+            \App\Support\Cdn::put($file, 'photo', $namaFile);
         }
         
         $validated['gambar'] = $namaFile;

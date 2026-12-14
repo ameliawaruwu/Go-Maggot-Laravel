@@ -12,12 +12,16 @@
   <div class="wrapper">
 
     <div class="image-container">
-      <img src="{{ asset('images/foto login.jpg') }}" alt="Login Illustration">
+      <img src="{{ cdn_url('images/foto login.jpg') }}" alt="Login Illustration">
     </div>
 
     <div class="form-box login">
 
       <h2>Login</h2>
+
+      @if (session('success'))
+        <div class="success-message">{{ session('success') }}</div>
+      @endif
 
       {{-- ERROR MESSAGE --}}
       @if ($errors->any())
@@ -38,10 +42,11 @@
 
         {{-- INPUT EMAIL --}}
         <div class="input-box">
-          <span class="icon"><ion-icon name="mail"></ion-icon></span>
+          <span class="icon"><i class="ri-mail-fill"></i></span>
           <input 
               type="email" 
               name="email" 
+              value="{{ old('email') }}"
               required 
               autocomplete="off"
           >
@@ -50,7 +55,7 @@
 
         {{-- INPUT PASSWORD --}}
         <div class="input-box password-box">
-          <span class="icon lock-icon"><ion-icon name="lock-closed"></ion-icon></span>
+          <span class="icon lock-icon"><i class="ri-lock-fill"></i></span>
           <input 
               id="password" 
               type="password" 
@@ -62,14 +67,14 @@
 
           {{-- Icon tampil/sembunyikan password --}}
           <span class="toggle-password" id="toggleEye">
-            <ion-icon name="eye-off"></ion-icon>
+            <i class="ri-eye-off-line"></i>
           </span>
         </div>
 
         {{-- REMEMBER / FORGOT --}}
         <div class="remember-forgot">
           <label><input type="checkbox" name="remember"> Remember me</label>
-          <a class="forgot-link" href="#">Forgot Password</a>
+          <a class="forgot-link" href="{{ route('help') }}">Forgot Password</a>
         </div>
 
         {{-- BUTTON LOGIN --}}
@@ -83,5 +88,7 @@
     </div>
   </div>
 </div>
+
+@include('auth.partials.toggle-password')
 
 @endsection

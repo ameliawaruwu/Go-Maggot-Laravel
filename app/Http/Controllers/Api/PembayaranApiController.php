@@ -25,7 +25,7 @@ class PembayaranApiController extends Controller
             ->get();
 
         $data = $pembayaran->map(function ($item) {
-            $item->bukti_bayar_url = $item->bukti_bayar ? asset('photo/' . $item->bukti_bayar) : null;
+            $item->bukti_bayar_url = $item->bukti_bayar ? cdn_url('photo/' . $item->bukti_bayar) : null;
             return $item;
         });
 
@@ -66,8 +66,8 @@ class PembayaranApiController extends Controller
         $namaFile = null;
         if ($request->hasFile('bukti_bayar')) {
             $file = $request->file('bukti_bayar');
-            $namaFile = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('photo'), $namaFile);
+            $namaFile = time() . '_' . $file->hashName();
+            \App\Support\Cdn::put($file, 'photo', $namaFile, true);
         }
 
         $pembayaran = Pembayaran::create([
@@ -78,7 +78,7 @@ class PembayaranApiController extends Controller
             'bukti_bayar'   => $namaFile,
         ]);
 
-        $pembayaran->bukti_bayar_url = $pembayaran->bukti_bayar ? asset('photo/' . $pembayaran->bukti_bayar) : null;
+        $pembayaran->bukti_bayar_url = $pembayaran->bukti_bayar ? cdn_url('photo/' . $pembayaran->bukti_bayar) : null;
 
         return response()->json([
             'message' => 'Pembayaran berhasil disimpan',
@@ -98,7 +98,7 @@ class PembayaranApiController extends Controller
             return response()->json(['message' => 'Pembayaran tidak ditemukan atau Anda tidak memiliki akses'], 404);
         }
 
-        $pembayaran->bukti_bayar_url = $pembayaran->bukti_bayar ? asset('photo/' . $pembayaran->bukti_bayar) : null;
+        $pembayaran->bukti_bayar_url = $pembayaran->bukti_bayar ? cdn_url('photo/' . $pembayaran->bukti_bayar) : null;
 
         return response()->json([
             'message' => 'Detail pembayaran',
@@ -135,14 +135,15 @@ class PembayaranApiController extends Controller
         if ($request->hasFile('bukti_bayar')) {
             if ($pembayaran->bukti_bayar) {
                 $oldPath = public_path('photo/' . $pembayaran->bukti_bayar);
+                \App\Support\Cdn::delete('photo/' . $pembayaran->bukti_bayar);
                 if (File::exists($oldPath)) {
                     File::delete($oldPath);
                 }
             }
 
             $file = $request->file('bukti_bayar');
-            $namaFile = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('photo'), $namaFile);
+            $namaFile = time() . '_' . $file->hashName();
+            \App\Support\Cdn::put($file, 'photo', $namaFile, true);
         }
 
         $pembayaran->update([
@@ -151,7 +152,7 @@ class PembayaranApiController extends Controller
             'bukti_bayar'   => $namaFile,
         ]);
 
-        $pembayaran->bukti_bayar_url = $pembayaran->bukti_bayar ? asset('photo/' . $pembayaran->bukti_bayar) : null;
+        $pembayaran->bukti_bayar_url = $pembayaran->bukti_bayar ? cdn_url('photo/' . $pembayaran->bukti_bayar) : null;
 
         return response()->json([
             'message' => 'Pembayaran berhasil diperbarui',
@@ -173,6 +174,7 @@ class PembayaranApiController extends Controller
 
         if ($pembayaran->bukti_bayar) {
             $path = public_path('photo/' . $pembayaran->bukti_bayar);
+            \App\Support\Cdn::delete('photo/' . $pembayaran->bukti_bayar);
             if (File::exists($path)) {
                 File::delete($path);
             }

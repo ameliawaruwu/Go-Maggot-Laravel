@@ -36,11 +36,12 @@
                             Edit
                         </a>
 
-                        <a href="{{ url('/manageStatus-hapus/' . $item->id_status_pesanan) }}"
+                        <a href="#"
                            class="btn btn-sm btn-danger"
-                           onclick="return confirm('Yakin hapus status ini?')">
+                           onclick="if (confirm('Yakin hapus status ini?')) { this.nextElementSibling.submit(); } return false;">
                             Hapus
                         </a>
+<form method="POST" action="{{ url('/manageStatus-hapus/' . $item->id_status_pesanan) }}" style="display:none">@csrf</form>
                     </td>
                 </tr>
             @empty

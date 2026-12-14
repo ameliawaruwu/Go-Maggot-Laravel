@@ -28,8 +28,8 @@ class ReviewsApiController extends Controller
         ->paginate(15); // Gunakan pagination agar tidak me-load ribuan data sekaligus
 
         $reviews->getCollection()->transform(function($item) {
-            $item->foto_url = $item->foto ? asset('photo/' . $item->foto) : null;
-            $item->video_url = $item->video ? asset('photo/' . $item->video) : null;
+            $item->foto_url = $item->foto ? cdn_url('photo/' . $item->foto) : null;
+            $item->video_url = $item->video ? cdn_url('photo/' . $item->video) : null;
             return $item;
         });
 
@@ -77,14 +77,14 @@ class ReviewsApiController extends Controller
 
             if ($request->hasFile('foto')) {
                 $file = $request->file('foto');
-                $namaFoto = time() . '_foto_' . uniqid() . '.' . $file->getClientOriginalExtension();
-                $file->move(public_path('photo'), $namaFoto);
+                $namaFoto = time() . '_foto_' . uniqid() . '.' . $file->extension();
+                \App\Support\Cdn::put($file, 'photo', $namaFoto);
             }
 
             if ($request->hasFile('video')) {
                 $file = $request->file('video');
-                $namaVideo = time() . '_video_' . uniqid() . '.' . $file->getClientOriginalExtension();
-                $file->move(public_path('photo'), $namaVideo);
+                $namaVideo = time() . '_video_' . uniqid() . '.' . $file->extension();
+                \App\Support\Cdn::put($file, 'photo', $namaVideo);
             }
 
             // 6. Simpan Menggunakan DB::table (Lebih aman dari Memory Exhausted Eloquent)
@@ -126,6 +126,8 @@ class ReviewsApiController extends Controller
         if (!$review) return response()->json(['message' => 'Review tidak ditemukan'], 404);
 
         // Hapus file fisik
+        if ($review->foto) \App\Support\Cdn::delete('photo/' . $review->foto);
+        if ($review->video) \App\Support\Cdn::delete('photo/' . $review->video);
         if ($review->foto && File::exists(public_path('photo/' . $review->foto))) {
             File::delete(public_path('photo/' . $review->foto));
         }

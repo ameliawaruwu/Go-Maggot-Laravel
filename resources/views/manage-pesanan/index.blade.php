@@ -156,7 +156,7 @@
                             {{-- Bukti --}}
                             <td class="text-center">
                                 @if($order->pembayaran && !empty($order->pembayaran->bukti_bayar))
-                                    <a href="{{ asset('photo/' . $order->pembayaran->bukti_bayar) }}" target="_blank" 
+                                    <a href="{{ cdn_url('photo/' . $order->pembayaran->bukti_bayar) }}" target="_blank" 
                                        class="btn btn-outline-primary btn-sm rounded-pill px-3 py-1 fw-bold" style="font-size: 0.75rem;">
                                         <i class='bx bx-image-alt me-1'></i> Cek
                                     </a>

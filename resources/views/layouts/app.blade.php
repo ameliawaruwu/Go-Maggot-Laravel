@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="{{ asset('css/orry/footer.css') }}">
 
   @stack('styles')
+    <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
 </head>
 <body>
 

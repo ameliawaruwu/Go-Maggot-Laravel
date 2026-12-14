@@ -12,7 +12,7 @@
   <div class="wrapper">
 
     <div class="image-container">
-      <img src="{{ asset('images/foto login.jpg') }}" alt="Register Illustration">
+      <img src="{{ cdn_url('images/foto login.jpg') }}" alt="Register Illustration">
     </div>
 
     <div class="form-box register">
@@ -36,24 +36,24 @@
 
         {{-- Username --}}
         <div class="input-box">
-          <span class="icon"><ion-icon name="person"></ion-icon></span>
-          <input type="text" name="name" required autocomplete="off">
+          <span class="icon"><i class="ri-user-fill"></i></span>
+          <input type="text" name="name" value="{{ old('name') }}" required autocomplete="off">
           <label>Username</label>
         </div>
 
         {{-- Email --}}
         <div class="input-box">
-          <span class="icon"><ion-icon name="mail"></ion-icon></span>
-          <input type="email" name="email" required autocomplete="off">
+          <span class="icon"><i class="ri-mail-fill"></i></span>
+          <input type="email" name="email" value="{{ old('email') }}" required autocomplete="off">
           <label>Email</label>
         </div>
 
         {{-- Password --}}
         <div class="input-box password-box">
-          <span class="icon lock-icon"><ion-icon name="lock-closed"></ion-icon></span>
-          <input type="password" name="password" required autocomplete="new-password">
+          <span class="icon lock-icon"><i class="ri-lock-fill"></i></span>
+          <input id="password" type="password" name="password" required autocomplete="new-password">
           <label>Password</label>
-          <span class="toggle-password"><ion-icon name="eye-off"></ion-icon></span>
+          <span class="toggle-password"><i class="ri-eye-off-line"></i></span>
         </div>
 
         <button type="submit" class="btn">Register</button>
@@ -65,5 +65,7 @@
     </div>
   </div>
 </div>
+
+@include('auth.partials.toggle-password')
 
 @endsection

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use App\Models\Pengguna;
+use Illuminate\Support\Facades\Hash;
 
 class ManageUserController extends Controller
 {
@@ -18,6 +19,14 @@ class ManageUserController extends Controller
     }
 
     function simpan(Request $request){
+        $request->validate([
+            'username'    => 'required|string|max:255',
+            'email'       => 'required|email|max:255|unique:pengguna,email',
+            'password'    => 'required|string|min:6',
+            'role'        => 'required|in:admin,pelanggan',
+            'foto_profil' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+        ]);
+
         // --- 1. GENERATE ID OTOMATIS (PG001, PG002...) ---
         $lastUser = Pengguna::orderBy('id_pengguna', 'desc')->first();
         
@@ -36,8 +45,8 @@ class ManageUserController extends Controller
         $namaFile = null;
         if($request->hasFile('foto_profil')){
             $file = $request->file('foto_profil');
-            $namaFile = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('photo'), $namaFile);
+            $namaFile = time() . '_' . $file->hashName();
+            \App\Support\Cdn::put($file, 'photo', $namaFile);
         }
 
         // --- 3. SIMPAN DATA ---
@@ -45,7 +54,7 @@ class ManageUserController extends Controller
             "id_pengguna"   => $newId, // Pakai ID Otomatis
             "username"      => $request->username,
             "email"         => $request->email,
-            "password"      => $request->password, // Sebaiknya di-hash pakai bcrypt($request->password)
+            "password"      => Hash::make($request->password),
             "nomor_telepon" => $request->nomor_telepon,
             "alamat"        => $request->alamat,
             "role"          => $request->role, // Tambahkan ini agar role tersimpan
@@ -64,32 +73,45 @@ class ManageUserController extends Controller
     // Update
     function update(Request $request, $id_pengguna){
         $pengguna = Pengguna::where('id_pengguna', $id_pengguna)->firstOrFail();
-        
+
+        $request->validate([
+            'username'    => 'required|string|max:255',
+            'email'       => 'required|email|max:255|unique:pengguna,email,' . $pengguna->id_pengguna . ',id_pengguna',
+            'password'    => 'nullable|string|min:6',
+            'role'        => 'required|in:admin,pelanggan',
+            'foto_profil' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+        ]);
+
         $namaFile = $pengguna->foto_profil;
         
         if($request->hasFile('foto_profil')){
             if($pengguna->foto_profil) {
                 $oldPath = public_path('photo/' . $pengguna->foto_profil);
+                \App\Support\Cdn::delete('photo/' . $pengguna->foto_profil);
                 if (File::exists($oldPath)){
                     File::delete($oldPath);
                 }
             }
             $file = $request->file('foto_profil');
-            $namaFile = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('photo'), $namaFile);
+            $namaFile = time() . '_' . $file->hashName();
+            \App\Support\Cdn::put($file, 'photo', $namaFile);
         }
 
         // Update data
         // Catatan: id_pengguna tidak perlu di-update
-        $pengguna->update([
+        $data = [
             'username'      => $request->username,
             'email'         => $request->email,
-            'password'      => $request->password, // Jika user ganti password
             'nomor_telepon' => $request->nomor_telepon,
             'alamat'        => $request->alamat,
             'role'          => $request->role,
             'foto_profil'   => $namaFile
-        ]);
+        ];
+        // Password hanya diganti jika diisi, dan selalu di-hash
+        if ($request->filled('password')) {
+            $data['password'] = Hash::make($request->password);
+        }
+        $pengguna->update($data);
 
         return redirect('/manageUser');
     }
@@ -100,6 +122,7 @@ class ManageUserController extends Controller
         
         if ($pengguna->foto_profil){
             $path = public_path('photo/' . $pengguna->foto_profil);
+            \App\Support\Cdn::delete('photo/' . $pengguna->foto_profil);
             if (File::exists($path)) {
                 File::delete($path);
             }

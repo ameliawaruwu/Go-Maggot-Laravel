@@ -174,3 +174,65 @@
 .login-register a:hover {
   text-decoration: underline;
 }
+
+/* ----- PESAN SUKSES (setelah registrasi) ----- */
+.success-message {
+  color: #1f6f1f;
+  background: #ecf8e6;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  font-size: 0.9em;
+}
+
+/* Ikon Remix Icon di dalam input (menggantikan ion-icon yang tidak dimuat) */
+.input-box .icon i,
+.toggle-password i {
+  font-size: 1.2em;
+  color: #162938;
+  line-height: 1;
+}
+.input-box .icon { line-height: 50px; }
+
+/* =====================================================================
+   RESPONSIF - desain asli tetap, hanya menyesuaikan ukuran layar
+   ===================================================================== */
+@media (max-width: 900px) {
+  .auth-hero { padding: 110px 5% 70px; }
+  .wrapper { padding: 30px; }
+  .image-container img { margin-left: 20px; }
+}
+
+@media (max-width: 768px) {
+  .auth-hero {
+    min-height: auto;
+    padding: 90px 16px 40px;
+    align-items: flex-start;
+  }
+  .wrapper {
+    flex-direction: column;
+    max-width: 440px;
+    padding: 24px 22px 18px;
+    border-radius: 18px;
+  }
+  .image-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .image-container img {
+    width: 120px;
+    margin: 0 0 6px;
+  }
+  .form-box { width: 100%; }
+  .form-box h2 { font-size: 1.6rem; margin-bottom: 6px; text-align: center; }
+  .input-box { margin: 24px 0; }
+  .input-box input { font-size: 16px; } /* cegah auto-zoom iOS */
+  .remember-forgot { margin: -8px 0 16px; }
+  .btn { height: 46px; }
+}
+
+@media (max-width: 360px) {
+  .wrapper { padding: 20px 16px 14px; }
+  .remember-forgot { flex-wrap: wrap; gap: 6px; }
+}

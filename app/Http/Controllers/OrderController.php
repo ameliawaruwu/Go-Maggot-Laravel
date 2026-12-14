@@ -17,8 +17,10 @@ class OrderController extends Controller
     {
         $status_message = session('status_message'); 
 
-        $pesanan = Pesanan::with('status') 
+        // Keamanan: user hanya boleh melihat pesanan miliknya sendiri (admin boleh semua)
+        $pesanan = Pesanan::with('status')
                             ->where('id_pesanan', $order_id)
+                            ->when(auth()->user()->role !== 'admin', fn ($q) => $q->where('id_pengguna', auth()->user()->id_pengguna))
                             ->first();
         
         $error_message = '';

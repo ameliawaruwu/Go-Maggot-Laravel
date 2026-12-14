@@ -22,19 +22,19 @@ class GaleriSeeder extends Seeder
 
         $data = [
             [
-                'gambar' => 'galeri/budidaya-maggot.jpg',
+                'gambar' => '1766820221_budidaya-maggot.jpg',
                 'keterangan' => 'Proses budidaya maggot Black Soldier Fly (BSF) sebagai solusi pengolahan limbah organik',
             ],
             [
-                'gambar' => 'galeri/panen-maggot.jpg',
+                'gambar' => '1766820205_panen-maggot.jpg',
                 'keterangan' => 'Kegiatan panen maggot siap pakai untuk pakan ternak dan ikan',
             ],
             [
-                'gambar' => 'galeri/pakan-maggot.jpg',
+                'gambar' => '1766820191_pakan-maggot.jpg',
                 'keterangan' => 'Maggot kering sebagai pakan alternatif bernutrisi tinggi',
             ],
             [
-                'gambar' => 'galeri/kandang-bsf.jpg',
+                'gambar' => '1766820236_kandang-bsf.jpg',
                 'keterangan' => 'Kandang lalat BSF untuk proses pembiakan maggot',
             ],
         ];

@@ -27,10 +27,10 @@
   {{-- ABOUT SECTION --}}
   <div class="about section">
     <div class="about-image">
-      <img src="{{ asset('images/uid.jpg') }}" alt="">
+      <img src="{{ cdn_url('images/uid.jpg') }}" alt="">
     </div>
     <div class="about-content">
-      <img src="{{ asset('images/about-icon.png') }}" alt=""><span>ABOUT MAGGOT</span>
+      <img src="{{ cdn_url('images/about-icon.png') }}" alt=""><span>ABOUT MAGGOT</span>
       <h1>Enviroment Sustainable <br> <span>Forever Green Future</span></h1>
 
       <div class="about-card">
@@ -68,7 +68,7 @@
     <h1>Our Best Seller Products</h1>
     <div class="all-products">
       <div class="product">
-        <img src="{{ asset('images/coba 1.jpg') }}" alt="ini adalah gamabr produk 1">
+        <img src="{{ cdn_url('images/coba 1.jpg') }}" alt="ini adalah gamabr produk 1">
         <div class="product-info">
           <h4 class="product-title">Maggot Siap Pakai</h4>
           <p class="product-price">Rp. 70.000/150gr</p>
@@ -77,7 +77,7 @@
       </div>
 
       <div class="product">
-        <img src="{{ asset('images/produk 2.jpg') }}" alt="">
+        <img src="{{ cdn_url('images/produk 2.jpg') }}" alt="">
         <div class="product-info">
           <h4 class="product-title">Paket Bundling</h4>
           <p class="product-price">Rp. 170.000</p>
@@ -86,7 +86,7 @@
       </div>
 
       <div class="product">
-        <img src="{{ asset('images/coba 2.jpg') }}" alt="">
+        <img src="{{ cdn_url('images/coba 2.jpg') }}" alt="">
         <div class="product-info">
           <h4 class="product-title">Pupuk</h4>
           <p class="product-price">Rp. 25.000/500gr</p>
@@ -95,7 +95,7 @@
       </div>
 
       <div class="product">
-        <img src="{{ asset('images/coba.jpg') }}" alt="">
+        <img src="{{ cdn_url('images/coba.jpg') }}" alt="">
         <div class="product-info">
           <h4 class="product-title">Bibit Maggot</h4>
           <p class="product-price">Rp. 50.000/200gr</p>
@@ -117,7 +117,7 @@
         <div class="box-top">
           <div class="profile">
             <div class="profile-img">
-              <img src="{{ asset('images/profile 1.jpg') }}" alt="">
+              <img src="{{ cdn_url('images/profile 1.jpg') }}" alt="">
             </div>
             <div class="name-user">
               <strong>Sullyoon</strong>
@@ -139,7 +139,7 @@
         <div class="box-top">
           <div class="profile">
             <div class="profile-img">
-              <img src="{{ asset('images/profile  2.jpg') }}" alt="">
+              <img src="{{ cdn_url('images/profile  2.jpg') }}" alt="">
             </div>
             <div class="name-user">
               <strong>Pharita</strong>
@@ -161,7 +161,7 @@
         <div class="box-top">
           <div class="profile">
             <div class="profile-img">
-              <img src="{{ asset('images/profile  3.jpg') }}" alt="">
+              <img src="{{ cdn_url('images/profile  3.jpg') }}" alt="">
             </div>
             <div class="name-user">
               <strong>Daniel</strong>
@@ -183,7 +183,7 @@
         <div class="box-top">
           <div class="profile">
             <div class="profile-img">
-              <img src="{{ asset('images/profile  4.jpg') }}" alt="Jeno">
+              <img src="{{ cdn_url('images/profile  4.jpg') }}" alt="Jeno">
             </div>
             <div class="name-user">
               <strong>Jeno</strong>

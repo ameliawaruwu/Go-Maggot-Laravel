@@ -54,11 +54,12 @@
                                 <a href="/manageFaq-edit/{{ $f->id_faq }}" class="btn btn-sm btn-warning text-white">
                                     <i class='bx bxs-edit'></i> Edit
                                 </a>
-                                <a href="/manageFaq-hapus/{{ $f->id_faq }}" 
+                                <a href="#" 
                                    class="btn btn-sm btn-danger"
-                                   onclick="return confirm('Yakin ingin menghapus FAQ ini?')">
+                                   onclick="if (confirm('Yakin ingin menghapus FAQ ini?')) { this.nextElementSibling.submit(); } return false;">
                                     <i class='bx bxs-trash'></i> Hapus
                                 </a>
+<form method="POST" action="/manageFaq-hapus/{{ $f->id_faq }}" style="display:none">@csrf</form>
                             </div>
 
                         </div>

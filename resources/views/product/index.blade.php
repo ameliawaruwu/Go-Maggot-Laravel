@@ -47,7 +47,7 @@
     <div class="listProduct">
         @foreach ($produk as $p)
             <div class="item">
-                <img src="{{ asset('photo/' . $p->gambar) }}" 
+                <img src="{{ cdn_url('photo/' . $p->gambar) }}" 
                      width="250" height="150"
                      alt="{{ $p->nama_produk }}">
 
@@ -69,7 +69,7 @@
                     data-id="{{ $p->id_produk }}"
                     data-nama="{{ $p->nama_produk }}"
                     data-harga="{{ $p->harga }}"
-                    data-gambar="{{ asset('photo/' . $p->gambar) }}">
+                    data-gambar="{{ cdn_url('photo/' . $p->gambar) }}">
                     Masukkan Keranjang
                 </button>
             </div>

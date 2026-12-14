@@ -28,7 +28,7 @@ use App\Http\Controllers\ProfileController;
 
 // LOGIN
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('login.post');
 // REGISTER
 Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.post');
@@ -42,7 +42,7 @@ Route::get('/home', [HomeController::class, 'index'])->name('home');
 Route::view('/about', 'about')->name('about');
 Route::view('/contact', 'contact')->name('contact');
 Route::view('/help', 'help')->name('help');
-Route::view('/portfolio', 'portfolio')->name('portfolio');
+Route::view('/portfolio', 'portofolio')->name('portfolio');
 
 Route::get('/', function () {
     return view('welcome');
@@ -58,12 +58,7 @@ Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.in
 Route::post('/checkout/process', [CheckoutController::class, 'process'])->name('checkout.process');
 Route::post('/checkout/sync', [CheckoutController::class, 'sync']);
 
-// PEMBAYARAN
-Route::get('/pembayaran/{order_id}', [PaymentController::class, 'showPaymentForm'])->name('payment.form');
-Route::post('/payment/process', [PaymentController::class, 'processPayment'])->name('payment.process');
-
-// STATUS PESANAN 
-Route::get('/status-pesanan/{order_id}', [OrderController::class, 'showStatus'])->name('orders.status');
+// PEMBAYARAN & STATUS PESANAN: hanya untuk user login (lihat grup middleware auth di bawah)
 
 // BELAJAR
 Route::get('/belajar', [StudyController::class, 'index'])->name('study.index');
@@ -143,14 +138,14 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::post('/manageProduk-simpan', [ManageProductsController::class, 'simpan']);
     Route::get('/manageProduk-edit/{id_produk}', [ManageProductsController::class, 'edit']);
     Route::post('/manageProduk-update/{id_produk}', [ManageProductsController::class, 'update']);
-    Route::get('/manageProduk-hapus/{id_produk}', [ManageProductsController::class, 'delete']);
+    Route::post('/manageProduk-hapus/{id_produk}', [ManageProductsController::class, 'delete']);
     // MANAGE PENGGUNA
     Route::get('/manageUser', [ManageUserController::class, 'index']);
     Route::get('/manageUser-input', [ManageUserController::class, 'input']);
     Route::post('/manageUser-simpan', [ManageUserController::class, 'simpan']);
     Route::get('/manageUser-edit/{id_pengguna}', [ManageUserController::class, 'edit']);
     Route::post('/manageUser-update/{id_pengguna}', [ManageUserController::class, 'update']);
-    Route::get('/manageUser-hapus/{id_pengguna}', [ManageUserController::class, 'delete']);
+    Route::post('/manageUser-hapus/{id_pengguna}', [ManageUserController::class, 'delete']);
 
     // MANAGE REVIEW
     Route::get('/manageReview', [ManageReviewController::class, 'index']);
@@ -164,7 +159,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::post('/manageFaq-simpan', [ManageFaqController::class, 'simpan']);
     Route::get('/manageFaq-edit/{id_faq}', [ManageFaqController::class, 'edit']);
     Route::post('/manageFaq-update/{id_faq}', [ManageFaqController::class, 'update']);
-    Route::get('/manageFaq-hapus/{id_faq}', [ManageFaqController::class, 'delete']);
+    Route::post('/manageFaq-hapus/{id_faq}', [ManageFaqController::class, 'delete']);
 
     // MANAGE STATUS PESANAN
     Route::get('/manageStatus', [ManageStatusPesananController::class, 'index']);
@@ -172,7 +167,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::post('/manageStatus-simpan', [ManageStatusPesananController::class, 'simpan']);
     Route::get('/manageStatus-edit/{id_status_pesanan}', [ManageStatusPesananController::class, 'edit']);
     Route::post('/manageStatus-update/{id_status_pesanan}', [ManageStatusPesananController::class, 'update']);
-    Route::get('/manageStatus-hapus/{id_status_pesanan}', [ManageStatusPesananController::class, 'delete']);
+    Route::post('/manageStatus-hapus/{id_status_pesanan}', [ManageStatusPesananController::class, 'delete']);
 
     // MANAGE PUBLICATION
     Route::get('/publication', [ManagePublicationController::class, 'tampil'])->name('publication.index');

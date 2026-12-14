@@ -15,7 +15,7 @@ class ArtikelApiController extends Controller
         $artikel = Artikel::orderBy('id_artikel', 'ASC')->get();
         $data = $artikel->map(function($item) {
             if ($item->gambar) {
-                $item->gambar_url = asset('photo/' . $item->gambar);
+                $item->gambar_url = cdn_url('photo/' . $item->gambar);
             } else {
                 $item->gambar_url = null;
             }
@@ -38,7 +38,7 @@ class ArtikelApiController extends Controller
 
         // Tambahkan URL gambar lengkap
         if ($artikel->gambar) {
-            $artikel->gambar_url = asset('photo/' . $artikel->gambar);
+            $artikel->gambar_url = cdn_url('photo/' . $artikel->gambar);
         } else {
             $artikel->gambar_url = null;
         }
@@ -73,8 +73,8 @@ class ArtikelApiController extends Controller
         $namaFile = null;
         if ($request->hasFile('gambar')) {
             $file = $request->file('gambar');
-            $namaFile = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('photo'), $namaFile);
+            $namaFile = time() . '_' . $file->hashName();
+            \App\Support\Cdn::put($file, 'photo', $namaFile);
         }
 
         // Simpan data
@@ -90,7 +90,7 @@ class ArtikelApiController extends Controller
         
         // Tambahkan URL gambar lengkap ke respons
         if ($artikel->gambar) {
-            $artikel->gambar_url = asset('photo/' . $artikel->gambar);
+            $artikel->gambar_url = cdn_url('photo/' . $artikel->gambar);
         } else {
             $artikel->gambar_url = null;
         }
@@ -132,14 +132,15 @@ class ArtikelApiController extends Controller
         if ($request->hasFile('gambar')) {
             if ($artikel->gambar) {
                 $oldPath = public_path('photo/' . $artikel->gambar);
+                \App\Support\Cdn::delete('photo/' . $artikel->gambar);
                 if (File::exists($oldPath)) {
                     File::delete($oldPath);
                 }
             }
             
             $file = $request->file('gambar');
-            $namaFile = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('photo'), $namaFile);
+            $namaFile = time() . '_' . $file->hashName();
+            \App\Support\Cdn::put($file, 'photo', $namaFile);
         }
 
         $dataUpdate = [
@@ -158,7 +159,7 @@ class ArtikelApiController extends Controller
 
         
         if ($updatedArtikel->gambar) {
-            $updatedArtikel->gambar_url = asset('photo/' . $updatedArtikel->gambar);
+            $updatedArtikel->gambar_url = cdn_url('photo/' . $updatedArtikel->gambar);
         } else {
             $updatedArtikel->gambar_url = null;
         }
@@ -179,6 +180,7 @@ class ArtikelApiController extends Controller
 
         if ($artikel->gambar) {
             $path = public_path('photo/' . $artikel->gambar);
+            \App\Support\Cdn::delete('photo/' . $artikel->gambar);
             if (File::exists($path)) {
                 File::delete($path);
             }

@@ -8,7 +8,7 @@
             $isError = (strpos($message, 'tidak ditemukan') !== false || strpos($message, 'gagal') !== false);
             $messageClass = $isError ? 'alert-danger' : 'alert-success'; 
         @endphp
-        <div class="alert {{ $messageClass }} mb-4" id="messageBox">{!! $message !!}</div>
+        <div class="alert {{ $messageClass }} mb-4" id="messageBox">{{ $message }}</div>
     @endif
 
    
@@ -53,7 +53,7 @@
                                 <form id="paymentForm" method="post" action="{{ route('payment.process') }}" enctype="multipart/form-data" autocomplete="off">
                 @csrf {{-- Token CSRF wajib --}}
                                         <center><h2>Scan QR Code</h2></center>
-                    <center><img src="{{ asset('images/Contoh QR.jpeg') }}" alt="QR Code" width="200" height="200"></center>
+                    <center><img src="{{ cdn_url('images/Contoh QR.jpeg') }}" alt="QR Code" width="200" height="200"></center>
 
                                         <label for="name">Nama Pengirim/Pemilik Rekening</label>
                     <input type="text" id="name" name="name" placeholder="Nama lengkap" value="{{ $name }}" required>

@@ -17,7 +17,7 @@ class PenggunaApiController extends Controller
         $pengguna = Pengguna::all();
 
         $data = $pengguna->map(function ($item) {
-            $item->foto_profil_url = $item->foto_profil ? asset('photo/' . $item->foto_profil) : null;
+            $item->foto_profil_url = $item->foto_profil ? cdn_url('photo/' . $item->foto_profil) : null;
             return $item;
         });
 
@@ -37,7 +37,7 @@ class PenggunaApiController extends Controller
             'password' => 'required|string|min:6',
             'nomor_telepon' => 'nullable|string|max:30',
             'alamat' => 'nullable|string',
-            'foto_profil' => 'nullable',
+            'foto_profil' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
             'role' => 'nullable|string|max:50',
             'tanggal_daftar' => 'nullable|date',
         ]);
@@ -52,8 +52,8 @@ class PenggunaApiController extends Controller
         $namaFile = null;
         if ($request->hasFile('foto_profil')) {
             $file = $request->file('foto_profil');
-            $namaFile = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('photo'), $namaFile);
+            $namaFile = time() . '_' . $file->hashName();
+            \App\Support\Cdn::put($file, 'photo', $namaFile);
         }
 
         $pengguna = Pengguna::create([
@@ -68,7 +68,7 @@ class PenggunaApiController extends Controller
             'role' => $request->role,
         ]);
 
-        $pengguna->foto_profil_url = $pengguna->foto_profil ? asset('photo/' . $pengguna->foto_profil) : null;
+        $pengguna->foto_profil_url = $pengguna->foto_profil ? cdn_url('photo/' . $pengguna->foto_profil) : null;
 
         return response()->json([
             'message' => 'Pengguna berhasil ditambahkan',
@@ -85,7 +85,7 @@ class PenggunaApiController extends Controller
             return response()->json(['message' => 'Pengguna tidak ditemukan'], 404);
         }
 
-        $pengguna->foto_profil_url = $pengguna->foto_profil ? asset('photo/' . $pengguna->foto_profil) : null;
+        $pengguna->foto_profil_url = $pengguna->foto_profil ? cdn_url('photo/' . $pengguna->foto_profil) : null;
 
         return response()->json([
             'message' => 'Detail pengguna',
@@ -108,7 +108,7 @@ class PenggunaApiController extends Controller
             'password' => 'nullable|string|min:6',
             'nomor_telepon' => 'nullable|string|max:30',
             'alamat' => 'nullable|string',
-            'foto_profil' => 'nullable',
+            'foto_profil' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
             'role' => 'nullable|string|max:50',
             'tanggal_daftar' => 'nullable|date',
         ]);
@@ -124,14 +124,15 @@ class PenggunaApiController extends Controller
         if ($request->hasFile('foto_profil')) {
             if ($pengguna->foto_profil) {
                 $oldPath = public_path('photo/' . $pengguna->foto_profil);
+                \App\Support\Cdn::delete('photo/' . $pengguna->foto_profil);
                 if (File::exists($oldPath)) {
                     File::delete($oldPath);
                 }
             }
 
             $file = $request->file('foto_profil');
-            $namaFile = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('photo'), $namaFile);
+            $namaFile = time() . '_' . $file->hashName();
+            \App\Support\Cdn::put($file, 'photo', $namaFile);
         }
 
         $dataUpdate = [];
@@ -150,7 +151,7 @@ class PenggunaApiController extends Controller
         $pengguna->update($dataUpdate);
 
         $updated = Pengguna::find($id_pengguna);
-        $updated->foto_profil_url = $updated->foto_profil ? asset('photo/' . $updated->foto_profil) : null;
+        $updated->foto_profil_url = $updated->foto_profil ? cdn_url('photo/' . $updated->foto_profil) : null;
 
         return response()->json([
             'message' => 'Pengguna berhasil diperbarui',
@@ -169,6 +170,7 @@ class PenggunaApiController extends Controller
 
         if ($pengguna->foto_profil) {
             $path = public_path('photo/' . $pengguna->foto_profil);
+            \App\Support\Cdn::delete('photo/' . $pengguna->foto_profil);
             if (File::exists($path)) {
                 File::delete($path);
             }

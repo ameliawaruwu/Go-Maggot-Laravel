@@ -56,7 +56,10 @@ class PaymentController extends Controller
         }
 
         // Mencari Pesanan berdasarkan ID
-        $order = Pesanan::where('id_pesanan', $id_pesanan)->first();
+        // Keamanan: user hanya boleh melihat pesanan miliknya sendiri (admin boleh semua)
+        $order = Pesanan::where('id_pesanan', $id_pesanan)
+            ->when(Auth::user()->role !== 'admin', fn ($q) => $q->where('id_pengguna', Auth::user()->id_pengguna))
+            ->first();
 
         if (!$order) {
             $page_data['message'] = "Pesanan dengan ID {$id_pesanan} tidak ditemukan di database.";
@@ -89,7 +92,10 @@ class PaymentController extends Controller
 
         DB::beginTransaction();
         try {
-            $order = Pesanan::where('id_pesanan', $order_id)->first();
+            // Keamanan: hanya pemilik pesanan yang boleh mengunggah bukti bayar
+            $order = Pesanan::where('id_pesanan', $order_id)
+                ->when(Auth::user()->role !== 'admin', fn ($q) => $q->where('id_pengguna', Auth::user()->id_pengguna))
+                ->first();
 
             if (!$order) {
                 throw new \Exception("Pesanan ID: {$order_id} tidak ditemukan. Gagal memproses pembayaran.");
@@ -109,10 +115,10 @@ class PaymentController extends Controller
 
             if ($request->hasFile('payment_proof')) {
                 $file = $request->file('payment_proof');
-                $fileName = time() . '_' . uniqid() . '_' . $file->getClientOriginalName();
+                $fileName = time() . '_' . $file->hashName();
 
                 // Simpan langsung ke folder public/photo
-                $file->move(public_path('photo'), $fileName);
+                \App\Support\Cdn::put($file, 'photo', $fileName, true);
                 $proof_name = $fileName;
 
                 Log::info("Bukti pembayaran diunggah: {$proof_name} ke public/photo");
@@ -131,6 +137,7 @@ class PaymentController extends Controller
             if ($pembayaran) {
                 if (!empty($pembayaran->bukti_bayar)) {
                     $oldFile = public_path('photo/' . $pembayaran->bukti_bayar);
+                    \App\Support\Cdn::delete('photo/' . $pembayaran->bukti_bayar);
                     if (file_exists($oldFile)) {
                         @unlink($oldFile);
                         Log::info("File lama dihapus: {$pembayaran->bukti_bayar}");

@@ -30,7 +30,7 @@
                     <td>{{ $item->id_galeri }}</td>
                     <td>
                         @if($item->gambar)
-                            <img src="{{ asset('photo/'.$item->gambar) }}" alt="" style="height:70px;">
+                            <img src="{{ cdn_url('photo/'.$item->gambar) }}" alt="" style="height:70px;">
                         @else
                             <span class="text-muted">Tidak ada</span>
                         @endif

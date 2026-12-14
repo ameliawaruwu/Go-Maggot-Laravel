@@ -5,7 +5,7 @@
 @section('content')
 
 <div id="image">
-    <img src="{{ asset('images/Logo Artikel Fix.png') }}" alt="Logo Artikel" width="500" height="400">
+    <img src="{{ cdn_url('images/Logo Artikel Fix.png') }}" alt="Logo Artikel" width="500" height="400">
 </div>
 
 <div class="Sub-topik">
@@ -42,7 +42,7 @@
             <div class="col-md-3 mx-2 mb-4">
                 <div class="card shadow-sm" style="border-radius: 15px; overflow:hidden;">
 
-                    <img src="{{ asset('photo/' . $article->gambar) }}" 
+                    <img src="{{ cdn_url('photo/' . $article->gambar) }}" 
                          class="card-img-top" 
                          alt="{{ $article->judul }}" 
                          style="height:200px; object-fit:cover;"

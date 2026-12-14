@@ -41,7 +41,7 @@
         
         {{-- Body Toast --}}
         <div class="toast-body">
-            {!! $message !!}
+            {{ $message }}
         </div>
     </div>
 

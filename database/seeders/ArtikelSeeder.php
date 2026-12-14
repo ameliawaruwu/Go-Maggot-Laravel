@@ -23,7 +23,7 @@ class ArtikelSeeder extends Seeder
                 'penulis' => 'Tim GoMaggot',
                 'tanggal' => '2024-05-15',
                 'hak_cipta' => 'Hak Cipta: Tim GoMaggot',
-                'gambar' => 'maggot1.jpg',
+                'gambar' => '1764072355_maggot hd.jpg',
                 'konten' => '  <div class="deskripsi">
                         <div class="box">
                             <h4>Apa Itu Maggot BSF</h4>
@@ -110,7 +110,7 @@ class ArtikelSeeder extends Seeder
                 'penulis' => 'Penulis Internal',
                 'tanggal' => '2024-06-01',
                 'hak_cipta' => 'Hak Cipta: Penulis Internal',
-                'gambar' => 'pakan-ayam.jpg',
+                'gambar' => '1764495307_pakan ayam.jpg',
                 'konten' => '<div class=\"deskripsi\">
                         <div class=\"box\"><br>
                             <h4>Mengenal Lebih Lanjut Maggot BSF</h4>
@@ -166,7 +166,7 @@ class ArtikelSeeder extends Seeder
                 'penulis' => 'Admin GoMaggot',
                 'tanggal' => '2024-07-10',
                 'hak_cipta' => 'Sumber: Artikel Maggot BSF. Hak Cipta oleh Admin.',
-                'gambar' => 'bsf-lifecycle.jpg',
+                'gambar' => '1764546121_maggot berkembang biak.webp',
                 'konten' => '<div class="deskripsi">
                         <div class="box">
                             <h4>Apa Itu Maggot BSF</h4>

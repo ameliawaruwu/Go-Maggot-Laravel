@@ -19,7 +19,7 @@ button:hover{ box-shadow:inset 5px 5px 10px #79b900; background:#008000; }
 /* ===== ABOUT ===== */
 .about{
   justify-content:center; gap:90px; min-height:100vh;
-  background-image:url(../../images/bg\ ijo.png);
+  background-image:url('https://api-cdn.kroombox.com/api/bridge/view/aad3edcc393092b8');
   background-size:cover; background-position:center;
 }
 .about-content span{ color:#79b900; }
@@ -31,7 +31,7 @@ button:hover{ box-shadow:inset 5px 5px 10px #79b900; background:#008000; }
 /* ===== STORY ===== */
 .story{
   justify-content:center; gap:100px;
-  background-image:url(../../images/bg\ img.png);
+  background-image:url('https://api-cdn.kroombox.com/api/bridge/view/d4e2ded5f2c368b7');
   background-size:cover; background-position:center;
 }
 .story-content span{ color:#79b900; }

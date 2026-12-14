@@ -37,7 +37,7 @@ class Produk extends Model
         if (!$this->gambar) {
             return null;
         }
-        return url('photo/' . $this->gambar); 
+        return cdn_url('photo/' . $this->gambar); 
         
     
     }

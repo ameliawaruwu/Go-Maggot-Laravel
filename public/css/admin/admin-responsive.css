@@ -1,0 +1,54 @@
+/* =====================================================================
+   GoMaggot Admin - Responsive overrides
+   Dimuat paling akhir di layouts/admin. Semua aturan di dalam @media,
+   jadi tampilan desktop tidak berubah.
+   ===================================================================== */
+
+@media screen and (max-width: 768px) {
+  html, body { overflow-x: hidden; }
+
+  /* Sidebar terbuka menimpa konten (tidak mendorong konten keluar layar) */
+  #sidebar:not(.hide) ~ #content,
+  #sidebar.hide ~ #content {
+    width: calc(100% - 70px) !important;
+    left: 70px !important;
+  }
+  #sidebar:not(.hide) { box-shadow: 4px 0 20px rgba(0, 0, 0, .25); }
+
+  #content { padding-left: 4px !important; padding-right: 4px !important; }
+  #content > nav.navbar { margin-left: 0 !important; margin-right: 0 !important; width: 100% !important; }
+  #content main { padding-left: 12px !important; padding-right: 12px !important; }
+
+  /* Header halaman & toolbar membungkus ke baris baru */
+  .head-title { padding: 0 !important; }
+  .table-data .head { min-width: 0 !important; flex-wrap: wrap; gap: 10px; }
+  .card-body > .d-flex,
+  .card-header.d-flex,
+  main .d-flex.justify-content-between { flex-wrap: wrap; gap: 10px; }
+  .search-form { width: 100%; }
+  .search-form input { min-width: 0; flex: 1; }
+
+  /* Tabel: geser horizontal di dalam kartu */
+  .table-data, .table-data > div { min-width: 0 !important; }
+  .table-data .order { overflow-x: auto; }
+  .table-data table { table-layout: auto !important; min-width: 560px; }
+  #content main table.table:not(.table-data table) {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+  .table-responsive { -webkit-overflow-scrolling: touch; }
+
+  /* Kartu ringkasan dashboard */
+  .box-info { grid-template-columns: 1fr !important; }
+
+  /* Form */
+  form .row > [class*="col-"] { margin-bottom: 8px; }
+  img { max-width: 100%; height: auto; }
+}
+
+@media screen and (max-width: 576px) {
+  #content nav .switch-mode { display: none; }
+  .head-title .left h1 { font-size: 22px !important; }
+  .btn { white-space: nowrap; }
+}
